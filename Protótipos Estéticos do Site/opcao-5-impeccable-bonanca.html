@@ -1,0 +1,2218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F2EB">
+  <meta name="description" content="Bonança Yoga — O intervalo depois da tempestade. Práticas conduzidas por Carla, pausas guiadas e peças em linho cru, cortiça e cerâmica.">
+  <title>Bonança Yoga — O intervalo depois da tempestade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mineral: #F5F2EB;
+      --mineral-deep: #ECE6DA;
+      --sand: #E8E0D5;
+      --sand-deep: #DDD2C3;
+      --terracotta: #8C4832;
+      --terracotta-warm: #A65D43;
+      --slate: #242C30;
+      --slate-deep: #1B2225;
+      --ink: #22201E;
+      --ink-muted: #524B45;
+      --ink-subtle: #6E655D;
+      --cream: #F5F2EB;
+      --cream-muted: rgba(245, 242, 235, 0.80);
+      --cream-subtle: rgba(245, 242, 235, 0.58);
+      --hairline-dark: rgba(34, 32, 30, 0.14);
+      --hairline-dark-strong: rgba(34, 32, 30, 0.34);
+      --hairline-light: rgba(245, 242, 235, 0.20);
+      --hairline-light-strong: rgba(245, 242, 235, 0.48);
+
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-breath: cubic-bezier(0.37, 0, 0.23, 1);
+
+      --container: 1380px;
+      --gutter: clamp(20px, 4.8vw, 72px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--mineral);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      overflow-x: clip;
+      background-color: var(--mineral);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    ::selection {
+      background: var(--terracotta-warm);
+      color: var(--cream);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 1.5px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    .svg-icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       ADAPTIVE FLOATING NAVIGATION BAR
+       ===================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 18px var(--gutter);
+      transition: background-color 420ms var(--ease-out), border-color 420ms var(--ease-out), color 420ms var(--ease-out), padding 360ms var(--ease-out);
+      border-bottom: 1px solid transparent;
+      color: var(--ink);
+    }
+
+    .site-header.is-scrolled {
+      padding-top: 13px;
+      padding-bottom: 13px;
+      background-color: rgba(245, 242, 235, 0.94);
+      border-bottom-color: var(--hairline-dark);
+    }
+
+    .site-header.on-dark {
+      color: var(--cream);
+    }
+
+    .site-header.on-dark.is-scrolled {
+      background-color: rgba(36, 44, 48, 0.92);
+      border-bottom-color: var(--hairline-light);
+    }
+
+    .site-header.on-terracotta.is-scrolled {
+      background-color: rgba(140, 72, 50, 0.94);
+      border-bottom-color: var(--hairline-light);
+    }
+
+    .header-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand img {
+      height: clamp(22px, 2.3vw, 29px);
+      width: auto;
+      transition: filter 420ms var(--ease-out), opacity 240ms ease;
+    }
+
+    .site-header.on-dark .brand img,
+    .site-header.on-terracotta .brand img {
+      filter: brightness(0) invert(0.96);
+    }
+
+    .brand:hover img {
+      opacity: 0.78;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 2.8vw, 40px);
+    }
+
+    .nav-link {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+      padding: 8px 0;
+      position: relative;
+      opacity: 0.82;
+      transition: opacity 220ms ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 360ms var(--ease-out);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      opacity: 1;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2vw, 28px);
+    }
+
+    .bag-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 0;
+      opacity: 0.88;
+      transition: opacity 220ms ease;
+    }
+
+    .bag-trigger:hover {
+      opacity: 1;
+    }
+
+    .bag-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      font-size: 0.7rem;
+      line-height: 1;
+    }
+
+    /* =====================================================================
+       ACT I — FULL-BLEED ARCHITECTURAL SANCTUARY HERO (MANHÃ MINERAL)
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: min(100svh, 980px);
+      display: flex;
+      align-items: flex-end;
+      background-color: var(--mineral);
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 74% center;
+      transform: scale(1.015);
+      transition: transform 1200ms var(--ease-out);
+    }
+
+    /* Soft directional morning light veil so display type sits cleanly on sunlit plaster */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(96deg, rgba(245, 242, 235, 0.88) 0%, rgba(245, 242, 235, 0.58) 38%, rgba(245, 242, 235, 0.06) 64%, transparent 100%),
+        linear-gradient(180deg, rgba(245, 242, 235, 0.36) 0%, transparent 22%, transparent 76%, rgba(245, 242, 235, 0.56) 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: clamp(128px, 18vh, 176px) var(--gutter) clamp(48px, 8vh, 84px);
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.85rem, 5.4vw, 5rem);
+      font-weight: 300;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .hero-lead {
+      margin-top: 24px;
+      max-width: 44ch;
+      font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+      line-height: 1.72;
+      font-weight: 300;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px 26px;
+    }
+
+    .hero-quiet-breath {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      transition: color 220ms ease, gap 260ms var(--ease-out);
+    }
+
+    .hero-quiet-breath:hover {
+      color: var(--terracotta);
+      gap: 14px;
+    }
+
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      background-color: var(--ink);
+      color: var(--cream);
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: background-color 260ms var(--ease-out), transform 260ms var(--ease-out);
+    }
+
+    .btn-solid:hover {
+      background-color: var(--terracotta);
+      transform: translateY(-1px);
+    }
+
+    .btn-solid-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: opacity 240ms ease, transform 260ms var(--ease-out);
+    }
+
+    .btn-solid-light:hover {
+      opacity: 0.90;
+      transform: translateY(-1px);
+    }
+
+    .link-underline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 0;
+      border-bottom: 1px solid currentColor;
+      transition: gap 280ms var(--ease-out), opacity 220ms ease;
+    }
+
+    .link-underline:hover {
+      gap: 14px;
+      opacity: 0.75;
+    }
+
+    .hero-side-note {
+      justify-self: end;
+      align-self: end;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .hero-scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 10px 16px;
+      background: rgba(245, 242, 235, 0.82);
+      border: 1px solid var(--hairline-dark);
+      transition: background-color 240ms ease;
+    }
+
+    .hero-scroll-cue:hover {
+      background: var(--mineral);
+    }
+
+    /* =====================================================================
+       SHARED SECTION ARCHITECTURE
+       ===================================================================== */
+    .band {
+      padding: clamp(80px, 11vw, 148px) var(--gutter);
+    }
+
+    .band-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.3rem, 4.4vw, 3.85rem);
+      font-weight: 300;
+      line-height: 1.07;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .section-heading em {
+      font-style: italic;
+    }
+
+    .section-prose {
+      margin-top: 20px;
+      max-width: 52ch;
+      font-size: 1rem;
+      line-height: 1.75;
+      font-weight: 300;
+      text-wrap: pretty;
+    }
+
+    /* =====================================================================
+       ACT II — A PRÁTICA COM CARLA (MANHÃ MINERAL #F5F2EB)
+       ===================================================================== */
+    .band-practice {
+      background-color: var(--mineral);
+      color: var(--ink);
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(36px, 6vw, 96px);
+      align-items: start;
+    }
+
+    .practice-portrait {
+      position: sticky;
+      top: 96px;
+    }
+
+    .portrait-frame {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--mineral-deep);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 800ms var(--ease-out);
+    }
+
+    .portrait-frame:hover img {
+      transform: scale(1.025);
+    }
+
+    .portrait-caption {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+    }
+
+    .practice-copy .section-prose {
+      color: var(--ink-muted);
+    }
+
+    /* Interactive live class selector — working conversion right inside the form */
+    .rhythm-selector {
+      margin-top: 40px;
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .rhythm-option {
+      width: 100%;
+      text-align: left;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--hairline-dark);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px 24px;
+      align-items: baseline;
+      transition: border-color 260ms ease, padding-left 340ms var(--ease-out);
+    }
+
+    .rhythm-option:hover,
+    .rhythm-option.is-selected {
+      padding-left: 12px;
+      border-bottom-color: var(--ink);
+    }
+
+    .rhythm-name {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 400;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rhythm-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      flex-shrink: 0;
+      transition: background-color 240ms ease;
+    }
+
+    .rhythm-option.is-selected .rhythm-dot {
+      background-color: var(--terracotta-warm);
+      border-color: var(--terracotta-warm);
+    }
+
+    .rhythm-meta {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .rhythm-desc {
+      grid-column: 1 / -1;
+      padding-left: 20px;
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    /* Working reservation slot bar */
+    .booking-panel {
+      margin-top: 34px;
+      padding: 28px;
+      background-color: var(--mineral-deep);
+    }
+
+    .booking-slots-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .slot-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .slot-btn {
+      padding: 9px 15px;
+      border: 1px solid var(--hairline-dark-strong);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--ink);
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+
+    .slot-btn.is-selected,
+    .slot-btn:hover {
+      background-color: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+
+    .booking-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline-dark-strong);
+      padding: 12px 2px;
+      font-size: 0.95rem;
+      color: var(--ink);
+      transition: border-color 220ms ease;
+    }
+
+    .field-input::placeholder {
+      color: var(--ink-subtle);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-bottom-color: var(--ink);
+    }
+
+    .booking-note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .booking-result {
+      margin-top: 14px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--terracotta);
+      min-height: 1.4em;
+    }
+
+    /* =====================================================================
+       ACT III — O SILÊNCIO GUIADO (TARDE AREIA #E8E0D5)
+       THE ONE AUTHORED SENSORY MOMENT — INTERACTIVE WATER & BREATH CANVAS
+       ===================================================================== */
+    .band-silence {
+      background-color: var(--sand);
+      color: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .silence-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(40px, 6vw, 88px);
+      align-items: center;
+    }
+
+    .breath-stage {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .breath-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .breath-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 24px;
+    }
+
+    .breath-cue {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 300;
+      color: var(--ink);
+      transition: opacity 400ms ease;
+    }
+
+    .breath-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-dark-strong);
+      background-color: rgba(245, 242, 235, 0.72);
+      font-size: 0.76rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease;
+    }
+
+    .breath-stage:hover .breath-action,
+    .breath-stage.is-active .breath-action {
+      background-color: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+
+    .breath-timer {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+
+    .silence-copy .section-prose {
+      color: var(--ink-muted);
+    }
+
+    .audio-tracks {
+      margin-top: 34px;
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .track-btn {
+      width: 100%;
+      text-align: left;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline-dark);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      transition: padding-left 300ms var(--ease-out), border-color 260ms ease;
+    }
+
+    .track-btn:hover,
+    .track-btn.is-selected {
+      padding-left: 10px;
+      border-bottom-color: var(--ink);
+    }
+
+    .track-title {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      font-weight: 400;
+    }
+
+    .track-sub {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+    }
+
+    .track-len {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       ACT IV — O ACERVO (FIM DE TARDE TERRACOTA #8C4832)
+       ASYMMETRIC ATELIER LOOKBOOK — ZERO IDENTICAL CARD GRIDS
+       ===================================================================== */
+    .band-collection {
+      background-color: var(--terracotta);
+      color: var(--cream);
+    }
+
+    .collection-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: end;
+      padding-bottom: clamp(40px, 5vw, 68px);
+      border-bottom: 1px solid var(--hairline-light);
+    }
+
+    .collection-header .section-prose {
+      margin-top: 0;
+      color: var(--cream-muted);
+      line-height: 1.78;
+      letter-spacing: 0.01em;
+    }
+
+    /* Lead sculptural product showcase */
+    .feature-product {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: clamp(32px, 5vw, 76px);
+      align-items: center;
+      padding: clamp(44px, 6vw, 80px) 0;
+      border-bottom: 1px solid var(--hairline-light);
+    }
+
+    .product-photo {
+      overflow: hidden;
+      background-color: rgba(34, 32, 30, 0.18);
+    }
+
+    .product-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 820ms var(--ease-out);
+    }
+
+    .product-block:hover .product-photo img {
+      transform: scale(1.03);
+    }
+
+    .feature-product .product-photo {
+      aspect-ratio: 4 / 3;
+    }
+
+    .product-title {
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 3vw, 2.75rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    .product-price-line {
+      margin-top: 10px;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      color: var(--cream);
+      font-weight: 400;
+    }
+
+    .product-story {
+      margin-top: 18px;
+      font-size: 0.96rem;
+      line-height: 1.78;
+      letter-spacing: 0.01em;
+      font-weight: 300;
+      color: var(--cream-muted);
+      max-width: 46ch;
+    }
+
+    .variant-row {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .variant-chip {
+      padding: 8px 14px;
+      border: 1px solid var(--hairline-light-strong);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--cream-muted);
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+
+    .variant-chip.is-selected,
+    .variant-chip:hover {
+      background-color: var(--cream);
+      color: var(--ink);
+      border-color: var(--cream);
+    }
+
+    .product-cta-row {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Staggered gallery trio with varied proportions */
+    .atelier-stagger {
+      padding-top: clamp(48px, 6vw, 84px);
+      display: grid;
+      grid-template-columns: 1.08fr 0.88fr 1.04fr;
+      gap: clamp(28px, 3.6vw, 52px);
+      align-items: start;
+    }
+
+    .atelier-piece-offset {
+      margin-top: clamp(0px, 5vw, 72px);
+    }
+
+    .atelier-piece .product-photo.ratio-tall {
+      aspect-ratio: 3 / 4;
+    }
+
+    .atelier-piece .product-photo.ratio-square {
+      aspect-ratio: 4 / 4.2;
+    }
+
+    .atelier-piece .product-photo.ratio-portrait {
+      aspect-ratio: 4 / 5;
+    }
+
+    .atelier-piece-info {
+      margin-top: 20px;
+    }
+
+    .atelier-piece-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .atelier-piece-name {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+
+    .atelier-piece-price {
+      font-size: 0.94rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      color: var(--cream);
+    }
+
+    .atelier-piece-desc {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      line-height: 1.72;
+      font-weight: 300;
+      color: var(--cream-muted);
+    }
+
+    .atelier-piece .variant-row {
+      margin-top: 16px;
+    }
+
+    .atelier-add-link {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--hairline-light-strong);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+      transition: gap 260ms var(--ease-out), border-color 220ms ease;
+    }
+
+    .atelier-add-link:hover {
+      gap: 14px;
+      border-bottom-color: var(--cream);
+    }
+
+    /* =====================================================================
+       ACT V — A ORIGEM & CARTA DA CARLA (NOITE ARDÓSIA #242C30)
+       ===================================================================== */
+    .band-origin {
+      background-color: var(--slate);
+      color: var(--cream);
+    }
+
+    .origin-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(40px, 6vw, 96px);
+      align-items: center;
+    }
+
+    .origin-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(2rem, 3.8vw, 3.35rem);
+      font-weight: 300;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--cream);
+      text-wrap: balance;
+    }
+
+    .origin-letter {
+      margin-top: 32px;
+      font-size: 1rem;
+      line-height: 1.84;
+      letter-spacing: 0.01em;
+      font-weight: 300;
+      color: var(--cream-muted);
+      max-width: 54ch;
+      text-wrap: pretty;
+    }
+
+    .origin-letter p + p {
+      margin-top: 18px;
+    }
+
+    .origin-signature {
+      margin-top: 28px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: #E8D4B8;
+    }
+
+    .origin-actions {
+      margin-top: 38px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px 28px;
+    }
+
+    .origin-photo {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background-color: var(--slate-deep);
+    }
+
+    .origin-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* =====================================================================
+       QUIET ARCHITECTURAL FOOTER
+       ===================================================================== */
+    .site-footer {
+      background-color: var(--slate-deep);
+      color: var(--cream-muted);
+      padding: 48px var(--gutter) 52px;
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    .footer-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-brand img {
+      height: 24px;
+      width: auto;
+      filter: brightness(0) invert(0.94);
+    }
+
+    .footer-tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--cream-subtle);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--cream);
+    }
+
+    /* =====================================================================
+       SLIDE-OVER DRAWERS (SACOLA & ÁREA DA ALUNA)
+       ===================================================================== */
+    .scrim-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 21, 19, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 320ms ease, visibility 320ms;
+    }
+
+    .scrim-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 100vw);
+      z-index: 70;
+      background-color: var(--mineral);
+      color: var(--ink);
+      padding: 28px clamp(22px, 4vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 420ms var(--ease-out);
+      box-shadow: -16px 0 48px rgba(24, 21, 19, 0.18);
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .drawer-title {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 300;
+    }
+
+    .drawer-close {
+      padding: 8px;
+      color: var(--ink-muted);
+      transition: color 200ms ease;
+    }
+
+    .drawer-close:hover {
+      color: var(--ink);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 0;
+    }
+
+    .bag-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .bag-thumb {
+      width: 64px;
+      height: 80px;
+      object-fit: cover;
+      background: var(--mineral-deep);
+    }
+
+    .bag-name {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      line-height: 1.15;
+    }
+
+    .bag-variant {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .bag-remove {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .bag-remove:hover {
+      color: var(--terracotta);
+    }
+
+    .drawer-foot {
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+
+    .subtotal-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .subtotal-val {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      z-index: 80;
+      padding: 13px 22px;
+      background-color: var(--ink);
+      color: var(--cream);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease, transform 360ms var(--ease-out);
+      box-shadow: 0 12px 32px rgba(24, 21, 19, 0.24);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =====================================================================
+       RESPONSIVE ARCHITECTURE
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .practice-grid,
+      .silence-layout,
+      .collection-header,
+      .feature-product,
+      .origin-spread {
+        grid-template-columns: 1fr;
+      }
+
+      .practice-portrait {
+        position: static;
+        max-width: 520px;
+      }
+
+      .atelier-stagger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .atelier-piece-offset {
+        margin-top: 0;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-side-note {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .primary-nav {
+        display: none;
+      }
+
+      .hero-media img {
+        object-position: 78% 28%;
+      }
+
+      .hero-scrim {
+        background:
+          linear-gradient(180deg, rgba(245, 242, 235, 0.56) 0%, rgba(245, 242, 235, 0.22) 34%, rgba(245, 242, 235, 0.86) 66%, rgba(245, 242, 235, 0.96) 100%);
+      }
+
+      .hero-inner {
+        padding-top: 40vh;
+        padding-bottom: 32px;
+      }
+
+      .hero-lead {
+        margin-top: 16px;
+      }
+
+      .hero-actions {
+        margin-top: 24px;
+      }
+
+      .hero-quiet-breath {
+        margin-top: 18px;
+      }
+
+      .booking-panel {
+        padding: 20px;
+      }
+
+      .booking-inputs {
+        grid-template-columns: 1fr;
+      }
+
+      .atelier-stagger {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .rhythm-option {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .rhythm-meta {
+        padding-left: 20px;
+      }
+
+      .footer-brand {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING ADAPTIVE HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#topo" class="brand" aria-label="Bonança Yoga — início">
+        <img src="assets/logo-bonanca-clean.png" alt="Bonança Yoga">
+      </a>
+
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <a href="#aulas" class="nav-link">Aulas da Carla</a>
+        <a href="#silencio" class="nav-link">Silêncio</a>
+        <a href="#acervo" class="nav-link">Acervo</a>
+        <a href="#origem" class="nav-link">A Origem</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-trigger" id="openBagBtn" aria-label="Abrir sacola">
+          <span>Sacola</span>
+          <span class="bag-pill tabular" id="bagCount">0</span>
+        </button>
+        <button type="button" class="nav-link" id="openLoginBtn">Entrar</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- =================================================================
+         ACT I — MANHÃ MINERAL: FULL-BLEED ARCHITECTURAL SANCTUARY OPENING
+         ================================================================= -->
+    <section class="hero" data-header-theme="light">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-santuario.jpg" alt="">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1 class="hero-title">Bonança é o <em>intervalo</em> depois da tempestade.</h1>
+          <p class="hero-lead">
+            Práticas de yoga conduzidas sem pressa por Carla, pausas de respiração guiada e objetos em linho cru, cortiça e cerâmica criados para prolongar o silêncio fora do tapete.
+          </p>
+          <div class="hero-actions">
+            <a href="#aulas" class="btn-solid">
+              <span>Conhecer a aula da Carla</span>
+              <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a href="#acervo" class="link-underline">
+              <span>Explorar o acervo</span>
+              <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+          </div>
+          <a href="#silencio" class="hero-quiet-breath">
+            <span>Ou faça uma pausa de 30 segundos agora</span>
+            <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT II — A PRÁTICA COM CARLA (MANHÃ MINERAL #F5F2EB)
+         ================================================================= -->
+    <section class="band band-practice" id="aulas" data-header-theme="light">
+      <div class="band-inner practice-grid">
+        <div class="practice-portrait">
+          <div class="portrait-frame">
+            <img src="assets/pratica-carla.jpg" alt="Carla conduzindo uma prática tranquila de yoga sobre tapete de fibra natural sob a luz da manhã">
+          </div>
+          <div class="portrait-caption">
+            <span>Carla — fundadora e professora da Bonança</span>
+          </div>
+        </div>
+
+        <div class="practice-copy">
+          <h2 class="section-heading">Uma aula para habitar o corpo no <em>seu ritmo</em>, não no do relógio.</h2>
+          <p class="section-prose">
+            As práticas com a Carla fogem do yoga performático. A voz próxima, a permanência gentil e o respeito aos limites reais do corpo criam um lugar seguro — tanto para quem abre o tapete pela primeira vez quanto para quem pratica há anos.
+          </p>
+
+          <div class="rhythm-selector" role="radiogroup" aria-label="Escolha o formato da prática">
+            <button type="button" class="rhythm-option is-selected" role="radio" aria-checked="true" data-class="Primeira Pausa — Aula Experimental" data-price="Gratuita · 20 min">
+              <span class="rhythm-name"><span class="rhythm-dot"></span>Primeira Pausa com Carla</span>
+              <span class="rhythm-meta tabular">Gratuita · 20 min</span>
+              <span class="rhythm-desc">Uma prática introdutória guiada para sentir a condução, o tom de voz e o ritmo da Carla em casa.</span>
+            </button>
+
+            <button type="button" class="rhythm-option" role="radio" aria-checked="false" data-class="Manhã ao Vivo com Carla" data-price="Ter & Qui · 07h30">
+              <span class="rhythm-name"><span class="rhythm-dot"></span>Manhã ao Vivo em Grupo Pequeno</span>
+              <span class="rhythm-meta tabular">Ter &amp; Qui · 07h30</span>
+              <span class="rhythm-desc">Encontros semanais ao vivo com acompanhamento próximo, respiração e adaptação de postura.</span>
+            </button>
+
+            <button type="button" class="rhythm-option" role="radio" aria-checked="false" data-class="Acervo Completo Bonança" data-price="R$ 129 / mês">
+              <span class="rhythm-name"><span class="rhythm-dot"></span>Acervo Completo no Seu Tempo</span>
+              <span class="rhythm-meta tabular">R$ 129 / mês</span>
+              <span class="rhythm-desc">Todas as aulas gravadas, séries temáticas e meditações guiadas disponíveis quando o dia pedir pausa.</span>
+            </button>
+          </div>
+
+          <div class="booking-panel">
+            <p class="booking-slots-label">Quando prefere começar?</p>
+            <div class="slot-list" id="slotList">
+              <button type="button" class="slot-btn is-selected">Hoje · acesso imediato</button>
+              <button type="button" class="slot-btn">Terça · 07h30</button>
+              <button type="button" class="slot-btn">Quinta · 07h30</button>
+              <button type="button" class="slot-btn">Sábado · 09h00</button>
+            </div>
+
+            <form class="booking-inputs" id="classBookingForm">
+              <input type="text" class="field-input" id="bookingName" placeholder="Seu nome" required aria-label="Seu nome">
+              <input type="email" class="field-input" id="bookingEmail" placeholder="Seu melhor e-mail" required aria-label="Seu melhor e-mail">
+              <button type="submit" class="btn-solid">Reservar aula</button>
+            </form>
+            <p class="booking-note" id="bookingSummary">Selecionado: Primeira Pausa — Aula Experimental (Gratuita · 20 min) · Hoje · acesso imediato</p>
+            <p class="booking-result" id="bookingResult" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT III — O SILÊNCIO GUIADO (TARDE AREIA #E8E0D5)
+         ONE AUTHORED SENSORY MOMENT: LIVING WATER-RIPPLE & BREATH CANVAS
+         ================================================================= -->
+    <section class="band band-silence" id="silencio" data-header-theme="light">
+      <div class="band-inner silence-layout">
+        <div class="breath-stage" id="breathStage" role="button" tabindex="0" aria-label="Iniciar ou pausar respiração guiada de 30 segundos">
+          <canvas class="breath-canvas" id="breathCanvas" aria-hidden="true"></canvas>
+          <div class="breath-center">
+            <span class="breath-cue" id="breathCue">Toque para respirar</span>
+            <span class="breath-action" id="breathAction">
+              <svg class="svg-icon" id="breathPlaySvg" viewBox="0 0 16 16" aria-hidden="true"><polygon points="5,3 13,8 5,13" fill="currentColor" stroke="none"/></svg>
+              <span id="breathBtnLabel">Ouvir 30s</span>
+            </span>
+            <span class="breath-timer tabular" id="breathTimer">00:00 / 00:30</span>
+          </div>
+        </div>
+
+        <div class="silence-copy">
+          <h2 class="section-heading">Antes de decidir, experimente <em>trinta segundos</em> de silêncio.</h2>
+          <p class="section-prose">
+            Um pulso suave de 4 segundos para inspirar, 2 para sustentar e 6 para soltar — acompanhado por uma ressonância harmônica gentil. Escolha abaixo o estado que mais conversa com o seu dia.
+          </p>
+
+          <div class="audio-tracks" id="audioTracks">
+            <button type="button" class="track-btn is-selected" data-freq="216" data-name="Intervalo após a tempestade">
+              <span>
+                <span class="track-title">Intervalo após a tempestade</span>
+                <span class="track-sub">Para o meio da tarde, quando a mente corre adiante do corpo.</span>
+              </span>
+              <span class="track-len tabular">7 min</span>
+            </button>
+
+            <button type="button" class="track-btn" data-freq="174" data-name="Desatar os ombros à noite">
+              <span>
+                <span class="track-title">Desatar os ombros à noite</span>
+                <span class="track-sub">Soltura lenta da mandíbula, pescoço e respiração antes de dormir.</span>
+              </span>
+              <span class="track-len tabular">12 min</span>
+            </button>
+
+            <button type="button" class="track-btn" data-freq="256" data-name="Cinco minutos antes das telas">
+              <span>
+                <span class="track-title">Cinco minutos antes das telas</span>
+                <span class="track-sub">Clareza tranquila logo ao acordar, sem ruído nem urgência.</span>
+              </span>
+              <span class="track-len tabular">5 min</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT IV — O ACERVO BONANÇA (FIM DE TARDE TERRACOTA #8C4832)
+         ASYMMETRIC EDITORIAL LOOKBOOK WITH BESPOKE ATELIER PHOTOGRAPHY
+         ================================================================= -->
+    <section class="band band-collection" id="acervo" data-header-theme="terracotta">
+      <div class="band-inner">
+        <div class="collection-header">
+          <h2 class="section-heading">Vestir o <em>essencial</em>.<br>Levar a pausa para casa.</h2>
+          <p class="section-prose">
+            Uma curadoria enxuta em pequenas tiragens. Linho cru lavado, cortiça natural portuguesa, grés moldado à mão e latão escovado — objetos pensados para envelhecer bem e tornar o descanso um gesto físico.
+          </p>
+        </div>
+
+        <!-- LEAD HERO PIECE -->
+        <article class="feature-product product-block" data-name="Conjunto Linho Cru Bonança" data-price="420" data-img="assets/prod-linho.jpg">
+          <div class="product-photo">
+            <img src="assets/prod-linho.jpg" alt="Conjunto de vestuário em linho cru areia e terracota sobre banco de travertino sob luz dourada">
+          </div>
+
+          <div>
+            <h3 class="product-title">Conjunto Linho Cru</h3>
+            <p class="product-price-line tabular">R$ 420</p>
+            <p class="product-story">
+              Blusa transpassada de corte amplo e calça fluida em 100% linho natural lavado. A trama respira com a pele durante a prática e acompanha a casa inteira depois que o tapete é enrolado.
+            </p>
+            <div class="variant-row">
+              <button type="button" class="variant-chip is-selected">Areia · P/M</button>
+              <button type="button" class="variant-chip">Areia · M/G</button>
+              <button type="button" class="variant-chip">Terracota · P/M</button>
+              <button type="button" class="variant-chip">Terracota · M/G</button>
+            </div>
+            <div class="product-cta-row">
+              <button type="button" class="btn-solid-light add-to-bag">
+                <span>Adicionar à sacola</span>
+                <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ASYMMETRIC STAGGERED TRIO -->
+        <div class="atelier-stagger">
+          <article class="atelier-piece product-block" data-name="Bloco de Cortiça Portuguesa" data-price="168" data-img="assets/prod-cortica.jpg">
+            <div class="product-photo ratio-tall">
+              <img src="assets/prod-cortica.jpg" alt="Dois blocos de yoga em cortiça portuguesa natural sobre base de argila terracota">
+            </div>
+            <div class="atelier-piece-info">
+              <div class="atelier-piece-head">
+                <h3 class="atelier-piece-name">Bloco de Cortiça Natural</h3>
+                <span class="atelier-piece-price tabular">R$ 168</span>
+              </div>
+              <p class="atelier-piece-desc">
+                Alta densidade, toque morno e bordas chanfradas à mão. Dá estabilidade verdadeira em posturas de abertura e na meditação sentada.
+              </p>
+              <div class="variant-row">
+                <button type="button" class="variant-chip is-selected">Unidade</button>
+                <button type="button" class="variant-chip">Par (2 un.)</button>
+              </div>
+              <button type="button" class="atelier-add-link add-to-bag">
+                <span>Adicionar à sacola</span>
+                <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="atelier-piece atelier-piece-offset product-block" data-name="Incensário em Grés Artesanal" data-price="145" data-img="assets/prod-incensario.jpg">
+            <div class="product-photo ratio-square">
+              <img src="assets/prod-incensario.jpg" alt="Incensário artesanal em cerâmica grés cru com fio suave de fumaça sobre pedra travertino">
+            </div>
+            <div class="atelier-piece-info">
+              <div class="atelier-piece-head">
+                <h3 class="atelier-piece-name">Incensário em Grés</h3>
+                <span class="atelier-piece-price tabular">R$ 145</span>
+              </div>
+              <p class="atelier-piece-desc">
+                Modelado um a um em argila natural de alta temperatura. Cada peça guarda a marca sutil das mãos e a textura mineral da queima.
+              </p>
+              <div class="variant-row">
+                <button type="button" class="variant-chip is-selected">Barro cru</button>
+                <button type="button" class="variant-chip">Areia mineral</button>
+              </div>
+              <button type="button" class="atelier-add-link add-to-bag">
+                <span>Adicionar à sacola</span>
+                <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="atelier-piece product-block" data-name="Sino de Latão · Abertura" data-price="190" data-img="assets/prod-sino.jpg">
+            <div class="product-photo ratio-portrait">
+              <img src="assets/prod-sino.jpg" alt="Sino de latão escovado fosco ao lado de pedra de rio sobre pano de linho natural">
+            </div>
+            <div class="atelier-piece-info">
+              <div class="atelier-piece-head">
+                <h3 class="atelier-piece-name">Sino de Latão · Abertura</h3>
+                <span class="atelier-piece-price tabular">R$ 190</span>
+              </div>
+              <p class="atelier-piece-desc">
+                Timbre limpo e sustentado para marcar o instante em que o celular fica de lado e a sua pausa começa.
+              </p>
+              <div class="variant-row">
+                <button type="button" class="variant-chip is-selected">Latão escovado</button>
+              </div>
+              <button type="button" class="atelier-add-link add-to-bag">
+                <span>Adicionar à sacola</span>
+                <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT V — A ORIGEM & CARTA DA CARLA (NOITE ARDÓSIA #242C30)
+         ================================================================= -->
+    <section class="band band-origin" id="origem" data-header-theme="dark">
+      <div class="band-inner origin-spread">
+        <div>
+          <blockquote class="origin-quote">
+            “Bonança não é ausência de movimento — é o lugar firme de onde você volta a respirar.”
+          </blockquote>
+          <div class="origin-letter">
+            <p>
+              Quase tudo ao nosso redor disputa atenção com pressa, ruído e excesso. A Bonança nasceu do desejo oposto: criar um espaço em que o yoga não seja mais uma tarefa na lista, mas o intervalo verdadeiro que devolve clareza ao resto do dia.
+            </p>
+            <p>
+              Nas minhas aulas, começamos de onde o seu corpo realmente está hoje — cansado, travado ou curioso. O resto acontece com tempo, respiração e escuta.
+            </p>
+          </div>
+          <p class="origin-signature">— Carla, Bonança Yoga</p>
+          <div class="origin-actions">
+            <a href="#aulas" class="btn-solid-light">
+              <span>Experimentar uma aula com Carla</span>
+              <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <button type="button" class="link-underline" id="originLoginBtn">
+              <span>Já sou aluna · Entrar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="origin-photo">
+          <img src="assets/origem-santuario.jpg" alt="Ambiente silencioso ao entardecer com parede de ardósia, cortina de linho e uma vela acesa sobre banco de pedra">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-header-theme="dark">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-bonanca-clean.png" alt="Bonança Yoga">
+        <span class="footer-tagline">O intervalo depois da tempestade.</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#aulas">Aulas da Carla</a>
+        <a href="#silencio">Silêncio guiado</a>
+        <a href="#acervo">Acervo</a>
+        <button type="button" id="footerLoginBtn">Área da Aluna</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       SLIDE-OVER DRAWERS: SACOLA & ÁREA DA ALUNA
+       ================================================================= -->
+  <div class="scrim-backdrop" id="backdrop"></div>
+
+  <aside class="drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Sua sacola Bonança" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="drawer-title">Sua sacola</h2>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Fechar sacola">
+        <svg class="svg-icon" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="bagItems"></div>
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span class="subtotal-label">Subtotal</span>
+        <span class="subtotal-val tabular" id="bagSubtotal">R$ 0</span>
+      </div>
+      <button type="button" class="btn-solid" id="checkoutBtn" style="width:100%;">Finalizar pedido (simulação)</button>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="loginDrawer" role="dialog" aria-modal="true" aria-label="Área da Aluna" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="drawer-title">Área da Aluna</h2>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Fechar acesso">
+        <svg class="svg-icon" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <p style="font-size:0.95rem;color:var(--ink-muted);line-height:1.7;margin-bottom:28px;">
+        Entre para acessar suas práticas gravadas, trilhas de meditação e o link das aulas ao vivo com a Carla.
+      </p>
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:20px;">
+        <input type="email" class="field-input" placeholder="E-mail cadastrado" required aria-label="E-mail cadastrado">
+        <input type="password" class="field-input" placeholder="Sua senha" required aria-label="Sua senha">
+        <button type="submit" class="btn-solid" style="margin-top:8px;">Entrar no espaço</button>
+      </form>
+      <p class="booking-result" id="loginResult" aria-live="polite"></p>
+    </div>
+    <div class="drawer-foot">
+      <p style="font-size:0.86rem;color:var(--ink-muted);">
+        Primeira vez aqui?
+        <a href="#aulas" id="loginGoTrial" style="text-decoration:underline;text-underline-offset:3px;color:var(--ink);margin-left:6px;">Experimentar a aula da Carla</a>
+      </p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const header = document.getElementById("siteHeader");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add("is-visible");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
+      }
+
+      /* -------------------------------------------------------------------
+         1. ADAPTIVE HEADER THEME BASED ON SCROLL POSITION
+         ------------------------------------------------------------------- */
+      const themedSections = Array.from(document.querySelectorAll("[data-header-theme]"));
+
+      function updateHeader() {
+        const y = window.scrollY;
+        header.classList.toggle("is-scrolled", y > 28);
+
+        let currentTheme = "light";
+        const probe = y + 56;
+        for (const sec of themedSections) {
+          const top = sec.offsetTop;
+          const bottom = top + sec.offsetHeight;
+          if (probe >= top && probe < bottom) {
+            currentTheme = sec.dataset.headerTheme;
+            break;
+          }
+        }
+        header.classList.toggle("on-dark", currentTheme === "dark");
+        header.classList.toggle("on-terracotta", currentTheme === "terracotta");
+      }
+
+      window.addEventListener("scroll", updateHeader, { passive: true });
+      window.addEventListener("resize", updateHeader, { passive: true });
+      updateHeader();
+
+      /* -------------------------------------------------------------------
+         2. ACT II — LIVE CLASS RHYTHM & SLOT RESERVATION
+         ------------------------------------------------------------------- */
+      let selectedClass = "Primeira Pausa — Aula Experimental";
+      let selectedPrice = "Gratuita · 20 min";
+      let selectedSlot = "Hoje · acesso imediato";
+      const bookingSummary = document.getElementById("bookingSummary");
+      const bookingResult = document.getElementById("bookingResult");
+
+      function updateBookingSummary() {
+        bookingSummary.textContent =
+          "Selecionado: " + selectedClass + " (" + selectedPrice + ") · " + selectedSlot;
+      }
+
+      document.querySelectorAll(".rhythm-option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".rhythm-option").forEach((b) => {
+            b.classList.remove("is-selected");
+            b.setAttribute("aria-checked", "false");
+          });
+          btn.classList.add("is-selected");
+          btn.setAttribute("aria-checked", "true");
+          selectedClass = btn.dataset.class;
+          selectedPrice = btn.dataset.price;
+          updateBookingSummary();
+        });
+      });
+
+      document.querySelectorAll("#slotList .slot-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#slotList .slot-btn").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          selectedSlot = btn.textContent.trim();
+          updateBookingSummary();
+        });
+      });
+
+      document.getElementById("classBookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("bookingName").value.trim() || "visitante";
+        bookingResult.textContent =
+          "Pronto, " + name + ". Reservamos \"" + selectedClass + "\" (" + selectedSlot + ") — convite simulado enviado.";
+        showToast("Reserva confirmada com a Carla");
+        e.target.reset();
+      });
+
+      /* -------------------------------------------------------------------
+         3. ACT III — LIVING WATER-RIPPLE & BREATH CANVAS + WEB AUDIO
+         ------------------------------------------------------------------- */
+      const canvas = document.getElementById("breathCanvas");
+      const ctx = canvas.getContext("2d");
+      const breathStage = document.getElementById("breathStage");
+      const breathCue = document.getElementById("breathCue");
+      const breathBtnLabel = document.getElementById("breathBtnLabel");
+      const breathPlaySvg = document.getElementById("breathPlaySvg");
+      const breathTimer = document.getElementById("breathTimer");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let isBreathing = false;
+      let isVisibleInViewport = false;
+      let rafId = null;
+      let breathStartTs = 0;
+      let selectedFreq = 216;
+      let audioCtx = null;
+      let masterGain = null;
+      let oscs = [];
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawFrame(performance.now());
+      }
+
+      // 12-second guided cycle: 4s inhale, 2s hold, 6s exhale
+      function getBreathState(sec) {
+        const t = sec % 12;
+        if (t < 4) {
+          const p = t / 4;
+          const ease = 0.5 - 0.5 * Math.cos(Math.PI * p);
+          return { phase: "Inspire devagar", level: ease };
+        }
+        if (t < 6) {
+          return { phase: "Sustente no silêncio", level: 1 };
+        }
+        const p = (t - 6) / 6;
+        const ease = 0.5 + 0.5 * Math.cos(Math.PI * p);
+        return { phase: "Solte os ombros", level: ease };
+      }
+
+      function drawFrame(now) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const maxR = Math.min(w, h) * 0.46;
+
+        let level = 0.25;
+        let drift = (now * 0.00045) % (Math.PI * 2);
+
+        if (isBreathing) {
+          const elapsed = (now - breathStartTs) / 1000;
+          const st = getBreathState(elapsed);
+          level = st.level;
+          breathCue.textContent = st.phase;
+          const clamped = Math.min(30, elapsed);
+          breathTimer.textContent =
+            "00:" + String(Math.floor(clamped)).padStart(2, "0") + " / 00:30";
+          if (elapsed >= 30) {
+            stopBreath(true);
+            return;
+          }
+        } else if (!prefersReduced) {
+          level = 0.22 + 0.08 * Math.sin(now * 0.0012);
+        }
+
+        // Warm sunlit inner aura
+        const auraR = maxR * (0.48 + level * 0.44);
+        const grad = ctx.createRadialGradient(cx, cy, auraR * 0.12, cx, cy, auraR);
+        grad.addColorStop(0, "rgba(255, 251, 243, 0.88)");
+        grad.addColorStop(0.55, "rgba(245, 236, 222, 0.42)");
+        grad.addColorStop(1, "rgba(232, 224, 213, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Concentric organic stone-water ripples
+        const rings = 5;
+        for (let i = 0; i < rings; i++) {
+          const ratio = (i + 1) / rings;
+          const baseR = maxR * (0.34 + ratio * 0.62) * (0.86 + level * 0.16);
+          const alpha = isBreathing
+            ? 0.09 + (1 - ratio) * 0.24
+            : 0.06 + (1 - ratio) * 0.14;
+
+          ctx.beginPath();
+          const steps = 90;
+          for (let s = 0; s <= steps; s++) {
+            const ang = (s / steps) * Math.PI * 2;
+            const wobble = prefersReduced
+              ? 0
+              : Math.sin(ang * 3 + drift + i * 1.1) * (2.5 + level * 4.5) +
+                Math.cos(ang * 5 - drift * 0.7 + i) * 1.4;
+            const r = baseR + wobble;
+            const x = cx + Math.cos(ang) * r;
+            const y = cy + Math.sin(ang) * r;
+            if (s === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = i === 0
+            ? "rgba(140, 72, 50, " + (alpha + 0.14).toFixed(3) + ")"
+            : "rgba(34, 32, 30, " + alpha.toFixed(3) + ")";
+          ctx.lineWidth = i === 0 ? 1.25 : 0.85;
+          ctx.stroke();
+        }
+
+        if (isVisibleInViewport && (!prefersReduced || isBreathing)) {
+          rafId = requestAnimationFrame(drawFrame);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function startLoop() {
+        if (!rafId && isVisibleInViewport) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      function stopAudio() {
+        if (masterGain && audioCtx) {
+          try {
+            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+            const oldOscs = oscs.slice();
+            oscs = [];
+            setTimeout(() => {
+              oldOscs.forEach((o) => { try { o.stop(); } catch (_) {} });
+            }, 480);
+          } catch (_) {}
+        }
+      }
+
+      function startAudio() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.048, audioCtx.currentTime + 1.6);
+          masterGain.connect(audioCtx.destination);
+
+          [1, 1.5, 2].forEach((mult, idx) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(selectedFreq * mult, audioCtx.currentTime);
+            g.gain.setValueAtTime(idx === 0 ? 0.6 : idx === 1 ? 0.28 : 0.12, audioCtx.currentTime);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start();
+            oscs.push(osc);
+          });
+        } catch (_) {}
+      }
+
+      function startBreath() {
+        isBreathing = true;
+        breathStartTs = performance.now();
+        breathStage.classList.add("is-active");
+        breathBtnLabel.textContent = "Pausar";
+        breathPlaySvg.innerHTML = '<rect x="4" y="3" width="3" height="10" fill="currentColor" stroke="none"/><rect x="9" y="3" width="3" height="10" fill="currentColor" stroke="none"/>';
+        startAudio();
+        startLoop();
+      }
+
+      function stopBreath(finished) {
+        isBreathing = false;
+        stopAudio();
+        breathStage.classList.remove("is-active");
+        breathBtnLabel.textContent = finished ? "Repetir 30s" : "Ouvir 30s";
+        breathPlaySvg.innerHTML = '<polygon points="5,3 13,8 5,13" fill="currentColor" stroke="none"/>';
+        breathCue.textContent = finished ? "Pausa concluída" : "Toque para respirar";
+        if (!finished) breathTimer.textContent = "00:00 / 00:30";
+      }
+
+      breathStage.addEventListener("click", () => {
+        if (isBreathing) stopBreath(false);
+        else startBreath();
+      });
+
+      breathStage.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (isBreathing) stopBreath(false);
+          else startBreath();
+        }
+      });
+
+      document.querySelectorAll("#audioTracks .track-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#audioTracks .track-btn").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          selectedFreq = Number(btn.dataset.freq) || 216;
+          if (isBreathing) {
+            stopBreath(false);
+            setTimeout(startBreath, 520);
+          } else {
+            breathCue.textContent = btn.dataset.name;
+          }
+        });
+      });
+
+      // Pause canvas + audio when scrolled offscreen or tab hidden
+      const observer = new IntersectionObserver((entries) => {
+        isVisibleInViewport = entries[0].isIntersecting;
+        if (isVisibleInViewport) {
+          startLoop();
+        } else {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          if (isBreathing) stopBreath(false);
+        }
+      }, { threshold: 0.08 });
+      observer.observe(breathStage);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && isBreathing) stopBreath(false);
+      });
+
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      resizeCanvas();
+
+      /* -------------------------------------------------------------------
+         4. ACT IV — ATELIER COLLECTION VARIANTS & WORKING SHOPPING BAG
+         ------------------------------------------------------------------- */
+      const bag = [];
+      const bagCount = document.getElementById("bagCount");
+      const bagItems = document.getElementById("bagItems");
+      const bagSubtotal = document.getElementById("bagSubtotal");
+
+      function renderBag() {
+        bagCount.textContent = bag.length;
+        if (bag.length === 0) {
+          bagItems.innerHTML =
+            '<p style="font-size:0.94rem;color:var(--ink-muted);line-height:1.7;">Sua sacola está vazia. Escolha uma peça do acervo em linho, cortiça ou cerâmica para começar.</p>';
+          bagSubtotal.textContent = "R$ 0";
+          return;
+        }
+        let sum = 0;
+        bagItems.innerHTML = bag.map((item, idx) => {
+          sum += item.price;
+          return `
+            <div class="bag-row">
+              <img class="bag-thumb" src="${item.img}" alt="${item.name}">
+              <div>
+                <div class="bag-name">${item.name}</div>
+                <div class="bag-variant">${item.variant}</div>
+                <button type="button" class="bag-remove" data-remove="${idx}">Remover</button>
+              </div>
+              <div class="tabular" style="font-size:0.94rem;">R$ ${item.price}</div>
+            </div>
+          `;
+        }).join("");
+        bagSubtotal.textContent = "R$ " + sum;
+
+        bagItems.querySelectorAll("[data-remove]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            bag.splice(Number(btn.dataset.remove), 1);
+            renderBag();
+          });
+        });
+      }
+
+      document.querySelectorAll(".product-block").forEach((block) => {
+        block.querySelectorAll(".variant-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            block.querySelectorAll(".variant-chip").forEach((c) => c.classList.remove("is-selected"));
+            chip.classList.add("is-selected");
+          });
+        });
+
+        block.querySelector(".add-to-bag").addEventListener("click", () => {
+          const variant = block.querySelector(".variant-chip.is-selected")?.textContent.trim() || "Padrão";
+          bag.push({
+            name: block.dataset.name,
+            price: Number(block.dataset.price),
+            img: block.dataset.img,
+            variant
+          });
+          renderBag();
+          showToast(block.dataset.name + " adicionado à sacola");
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         5. DRAWERS (SACOLA & ÁREA DA ALUNA)
+         ------------------------------------------------------------------- */
+      const backdrop = document.getElementById("backdrop");
+      const bagDrawer = document.getElementById("bagDrawer");
+      const loginDrawer = document.getElementById("loginDrawer");
+      let openDrawerEl = null;
+
+      function openDrawer(el) {
+        closeDrawers();
+        openDrawerEl = el;
+        backdrop.classList.add("is-open");
+        el.classList.add("is-open");
+        el.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawers() {
+        backdrop.classList.remove("is-open");
+        [bagDrawer, loginDrawer].forEach((d) => {
+          d.classList.remove("is-open");
+          d.setAttribute("aria-hidden", "true");
+        });
+        openDrawerEl = null;
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("openBagBtn").addEventListener("click", () => openDrawer(bagDrawer));
+      document.getElementById("openLoginBtn").addEventListener("click", () => openDrawer(loginDrawer));
+      document.getElementById("originLoginBtn").addEventListener("click", () => openDrawer(loginDrawer));
+      document.getElementById("footerLoginBtn").addEventListener("click", () => openDrawer(loginDrawer));
+      backdrop.addEventListener("click", closeDrawers);
+      document.querySelectorAll("[data-close-drawer]").forEach((b) => b.addEventListener("click", closeDrawers));
+      document.getElementById("loginGoTrial").addEventListener("click", closeDrawers);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && openDrawerEl) closeDrawers();
+      });
+
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        if (bag.length === 0) {
+          showToast("Escolha uma peça no acervo primeiro");
+          return;
+        }
+        bag.length = 0;
+        renderBag();
+        closeDrawers();
+        showToast("Pedido simulado concluído com sucesso");
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("loginResult").textContent =
+          "Bem-vinda de volta ao seu espaço Bonança (simulação).";
+      });
+
+      renderBag();
+    })();
+  </script>
+</body>
+</html>
