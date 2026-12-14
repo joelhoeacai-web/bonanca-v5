@@ -1,0 +1,2590 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F2E8D8">
+  <meta name="description" content="Bonança Yoga por Carla Soares — O Móbile do Equilíbrio. Escultura viva interativa, meditação guiada real, práticas de yoga e acervo artesanal.">
+  <title>Bonança Yoga — O Móbile do Equilíbrio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* ZERO GREEN — Pure Sun-Baked Earth, Terracotta, Mustard Ochre & Deep Burgundy */
+      --parchment: #F2E8D8;
+      --parchment-warm: #E9DCC7;
+      --earth: #987153;
+      --earth-deep: #7B573E;
+      --terracotta: #B24C2B;
+      --terracotta-deep: #943C20;
+      --mustard: #D2982A;
+      --mustard-bright: #E2AE42;
+      --burgundy: #541B24;
+      --burgundy-deep: #3A1219;
+      --espresso: #241815;
+      --espresso-muted: #58463E;
+      --espresso-soft: #7A655B;
+      --cream: #F6EFE2;
+      --cream-muted: rgba(246, 239, 226, 0.82);
+      --cream-soft: rgba(246, 239, 226, 0.58);
+
+      --line-dark: rgba(36, 24, 21, 0.16);
+      --line-dark-strong: rgba(36, 24, 21, 0.38);
+      --line-light: rgba(246, 239, 226, 0.22);
+      --line-light-strong: rgba(246, 239, 226, 0.50);
+
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --container: 1340px;
+      --gutter: clamp(18px, 4.8vw, 72px);
+
+      /* Live interpolated scene background controlled by JS */
+      --stage-bg: #F2E8D8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--stage-bg);
+      color: var(--espresso);
+      font-family: var(--sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      overflow-x: clip;
+      background-color: var(--stage-bg);
+      color: var(--espresso);
+      line-height: 1.65;
+      transition: background-color 820ms var(--ease-silk);
+    }
+
+    ::selection {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    :focus-visible { outline: 1.5px solid currentColor; outline-offset: 4px; }
+
+    .svg-icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* =====================================================================
+       FIXED LIVING SCULPTURE + TACTILE CLAY/PAPER CANVAS (PERSISTS ACROSS ALL 5 SCENES)
+       ===================================================================== */
+    .sculpture-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sculpture-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       PERSISTENT TOP BAR (VALORIZED LOGO, CLEAN PRACTICAL ACCESS)
+       ===================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      padding: 16px var(--gutter);
+      color: var(--espresso);
+      border-bottom: 1px solid transparent;
+      transition: color 480ms var(--ease-silk), background-color 480ms var(--ease-silk), border-color 480ms ease;
+    }
+
+    .topbar.is-scrolled {
+      background-color: rgba(242, 232, 216, 0.90);
+      border-bottom-color: var(--line-dark);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .topbar.is-light-ink {
+      color: var(--cream);
+    }
+
+    .topbar.is-light-ink.is-scrolled {
+      background-color: rgba(58, 18, 25, 0.90);
+      border-bottom-color: var(--line-light);
+    }
+
+    .topbar-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .topbar-brand {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 380ms var(--ease-silk), transform 380ms var(--ease-silk);
+    }
+
+    .topbar.is-scrolled .topbar-brand {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .topbar-brand img {
+      height: clamp(32px, 3.4vw, 44px);
+      width: auto;
+      transition: filter 480ms var(--ease-silk), opacity 220ms ease;
+    }
+
+    .topbar.is-light-ink .topbar-brand img {
+      filter: brightness(0) invert(0.96);
+    }
+
+    .topbar-brand:hover img { opacity: 0.78; }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.5vw, 36px);
+    }
+
+    .nav-link {
+      font-size: 0.77rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 6px 0;
+      position: relative;
+      opacity: 0.86;
+      transition: opacity 200ms ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 320ms var(--ease-silk);
+    }
+
+    .nav-link:hover { opacity: 1; }
+    .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 24px);
+    }
+
+    .bag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.77rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 6px 0;
+    }
+
+    .bag-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      font-size: 0.7rem;
+      line-height: 1;
+    }
+
+    /* =====================================================================
+       SIDE 5-STATION PRACTICAL NAVIGATION RAIL
+       ===================================================================== */
+    .station-rail {
+      position: fixed;
+      right: clamp(14px, 2.2vw, 32px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: var(--espresso);
+      transition: color 480ms ease;
+    }
+
+    .station-rail.is-light-ink { color: var(--cream); }
+
+    .station-dot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 4px 0;
+      opacity: 0.52;
+      transition: opacity 260ms ease;
+    }
+
+    .station-dot.is-active,
+    .station-dot:hover { opacity: 1; }
+
+    .station-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateX(6px);
+      transition: opacity 260ms ease, transform 260ms var(--ease-silk);
+      pointer-events: none;
+    }
+
+    .station-dot:hover .station-label,
+    .station-dot.is-active .station-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .station-pip {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      transition: transform 300ms var(--ease-silk), background-color 300ms ease;
+    }
+
+    .station-dot.is-active .station-pip {
+      background-color: var(--mustard-bright);
+      border-color: var(--mustard-bright);
+      transform: scale(1.3);
+    }
+
+    /* =====================================================================
+       MAIN SCROLL FLOW — FULL-BLEED TEXTURED PIGMENTS (NO BOXED CARDS!)
+       ===================================================================== */
+    main {
+      position: relative;
+    }
+
+    .scene {
+      position: relative;
+      min-height: min(100svh, 980px);
+      padding: clamp(92px, 11vh, 132px) var(--gutter) clamp(64px, 9vh, 108px);
+      display: flex;
+      align-items: center;
+      transition: background-color 720ms var(--ease-silk);
+    }
+
+    .scene-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    .display-title {
+      font-family: var(--serif);
+      font-size: clamp(2.45rem, 4.9vw, 4.45rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.022em;
+      text-wrap: balance;
+    }
+
+    .display-title em { font-style: italic; }
+
+    .prose {
+      margin-top: 20px;
+      max-width: 50ch;
+      font-size: 1rem;
+      line-height: 1.78;
+      font-weight: 300;
+      text-wrap: pretty;
+    }
+
+    .btn-primary-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      background-color: var(--burgundy);
+      color: var(--cream);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background-color 260ms var(--ease-silk), transform 260ms var(--ease-silk);
+    }
+
+    .btn-primary-dark:hover {
+      background-color: var(--terracotta);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      background-color: var(--mustard-bright);
+      color: var(--espresso);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: opacity 220ms ease, transform 260ms var(--ease-silk);
+    }
+
+    .btn-primary-gold:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border: 1px solid var(--line-dark-strong);
+      background: rgba(242, 232, 216, 0.72);
+      color: var(--espresso);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: var(--espresso);
+      color: var(--cream);
+      border-color: var(--espresso);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border: 1px solid var(--line-light-strong);
+      color: var(--cream);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    .btn-outline-light:hover {
+      background-color: var(--cream);
+      color: var(--espresso);
+    }
+
+    /* =====================================================================
+       SCENE 1 — DO DESEQUILÍBRIO AO EIXO (FULL-BLEED TEXTURED PARCHMENT)
+       ===================================================================== */
+    .scene-axis {
+      background-color: var(--parchment);
+      text-align: center;
+      color: var(--espresso);
+      padding-top: clamp(92px, 12vh, 134px);
+      padding-bottom: clamp(44px, 7vh, 72px);
+    }
+
+    .axis-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: calc(min(100svh, 980px) - clamp(148px, 19vh, 210px));
+      gap: 28px;
+    }
+
+    .axis-brand-crown {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .axis-logo {
+      height: clamp(58px, 8vw, 100px);
+      width: auto;
+    }
+
+    .axis-copy-panel {
+      max-width: 660px;
+      padding: clamp(14px, 2vw, 24px);
+      background: radial-gradient(ellipse at center, rgba(242, 232, 216, 0.88) 0%, rgba(242, 232, 216, 0.56) 62%, transparent 92%);
+    }
+
+    .axis-copy-panel .display-title em {
+      color: var(--terracotta);
+    }
+
+    .axis-copy-panel .prose {
+      margin: 16px auto 0;
+      color: var(--espresso-muted);
+    }
+
+    .axis-actions {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+    }
+
+    .axis-play-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 0.84rem;
+      color: var(--espresso-muted);
+    }
+
+    .axis-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--terracotta);
+      background: rgba(242, 232, 216, 0.86);
+      color: var(--terracotta-deep);
+      font-size: 0.75rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    .axis-toggle-btn:hover,
+    .axis-toggle-btn.is-balanced {
+      background-color: var(--terracotta);
+      color: var(--cream);
+    }
+
+    /* =====================================================================
+       SCENE 2 — O SOL QUE RESPIRA COM A VOZ REAL DA CARLA (FULL-BLEED BURGUNDY)
+       ===================================================================== */
+    .scene-voice {
+      background-color: #46161F;
+      color: var(--cream);
+    }
+
+    .voice-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.90fr) minmax(0, 1.10fr);
+      gap: clamp(36px, 6vw, 88px);
+      align-items: center;
+    }
+
+    .solar-aperture {
+      min-height: clamp(280px, 44vh, 460px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .solar-play-ring {
+      width: clamp(134px, 16vw, 180px);
+      height: clamp(134px, 16vw, 180px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #ECC05A 0%, #D2982A 62%, #B1791B 100%);
+      color: var(--espresso);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 22px 64px rgba(18, 4, 7, 0.52);
+      transition: transform 420ms var(--ease-silk), box-shadow 420ms ease;
+      position: relative;
+    }
+
+    .solar-play-ring:hover {
+      transform: scale(1.06);
+      box-shadow: 0 24px 72px rgba(210, 152, 42, 0.36);
+    }
+
+    .solar-play-ring.is-playing {
+      animation: sunBreath 5.4s ease-in-out infinite;
+    }
+
+    @keyframes sunBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .solar-play-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .solar-caption {
+      margin-top: 22px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #F0D6A3;
+      text-align: center;
+    }
+
+    .voice-card {
+      padding: clamp(8px, 1.5vw, 18px) 0;
+    }
+
+    .voice-card .prose { color: var(--cream-muted); }
+
+    .voice-controls {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .voice-wave {
+      width: 100%;
+      height: 62px;
+      display: block;
+    }
+
+    .scrubber-bar {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .scrubber-hit {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .scrubber-rail {
+      width: 100%;
+      height: 2px;
+      background: var(--line-light);
+      position: relative;
+    }
+
+    .scrubber-progress {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: var(--mustard-bright);
+    }
+
+    .voice-whisper {
+      margin-top: 18px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.22rem;
+      color: #F0D6A3;
+    }
+
+    /* =====================================================================
+       SCENE 3 — FORMAS EM MOVIMENTO: AULAS COM CARLA SOARES (FULL-BLEED EARTH PARCHMENT)
+       ===================================================================== */
+    .scene-classes {
+      background-color: #EADBC6;
+      color: var(--espresso);
+    }
+
+    .classes-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(36px, 6vw, 88px);
+      align-items: center;
+    }
+
+    .classes-panel {
+      padding: clamp(8px, 1.5vw, 18px) 0;
+    }
+
+    .classes-panel .prose { color: var(--espresso-muted); }
+
+    /* Three ludic organic stone-pebble selectors */
+    .pebble-tabs {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pebble-btn {
+      padding: 12px 20px;
+      border-radius: 36px 24px 32px 22px / 24px 34px 22px 32px;
+      border: 1px solid var(--line-dark-strong);
+      background: rgba(246, 239, 226, 0.72);
+      color: var(--espresso);
+      font-size: 0.82rem;
+      transition: transform 320ms var(--ease-silk), background-color 260ms ease, color 260ms ease, border-color 260ms ease;
+    }
+
+    .pebble-btn:hover { transform: translateY(-2px); }
+
+    .pebble-btn.is-selected[data-color="terracotta"] {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--cream);
+    }
+
+    .pebble-btn.is-selected[data-color="mustard"] {
+      background: var(--mustard);
+      border-color: var(--mustard);
+      color: var(--espresso);
+    }
+
+    .pebble-btn.is-selected[data-color="burgundy"] {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: var(--cream);
+    }
+
+    .pebble-detail {
+      margin-top: 24px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .pebble-detail-title {
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .pebble-detail-meta {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--terracotta-deep);
+    }
+
+    .pebble-detail-desc {
+      margin-top: 10px;
+      font-size: 0.94rem;
+      color: var(--espresso-muted);
+      line-height: 1.7;
+    }
+
+    .class-form {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .earth-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-dark-strong);
+      padding: 11px 2px;
+      font-size: 0.95rem;
+      color: var(--espresso);
+    }
+
+    .earth-input::placeholder { color: var(--espresso-soft); }
+    .earth-input:focus { outline: none; border-bottom-color: var(--terracotta); }
+
+    .form-feedback {
+      margin-top: 14px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.16rem;
+      color: var(--terracotta-deep);
+      min-height: 1.4em;
+    }
+
+    /* Organic pebble-arched portrait of Carla */
+    .organic-portrait-wrap {
+      max-width: 450px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .organic-portrait {
+      aspect-ratio: 3 / 4;
+      border-radius: 52% 48% 12px 12px / 34% 34% 12px 12px;
+      overflow: hidden;
+      border: 1px solid var(--line-dark-strong);
+      background: var(--parchment-warm);
+      box-shadow: 0 26px 64px rgba(36, 24, 21, 0.14);
+    }
+
+    .organic-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 800ms var(--ease-silk);
+    }
+
+    .organic-portrait:hover img { transform: scale(1.03); }
+
+    .portrait-note {
+      margin-top: 14px;
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.06rem;
+      color: var(--espresso-muted);
+    }
+
+    /* =====================================================================
+       SCENE 4 — A CONSTELAÇÃO DE OBJETOS (FULL-BLEED SHIFTING TERRACOTTA/EARTH/MUSTARD/BURGUNDY)
+       ===================================================================== */
+    .scene-objects {
+      background-color: #9A4024;
+      color: var(--cream);
+    }
+
+    .objects-shell {
+      padding: 0;
+    }
+
+    .objects-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .object-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .obj-pill {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line-light-strong);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+    }
+
+    .obj-pill.is-active,
+    .obj-pill:hover {
+      background-color: var(--mustard-bright);
+      border-color: var(--mustard-bright);
+      color: var(--espresso);
+    }
+
+    .objects-stage {
+      padding-top: clamp(32px, 4.5vw, 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: clamp(32px, 5.5vw, 76px);
+      align-items: center;
+    }
+
+    .object-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      max-width: 430px;
+      margin: 0 auto;
+      width: 100%;
+      border: 1px solid var(--line-light-strong);
+      padding: 12px;
+      background: rgba(246, 239, 226, 0.08);
+      overflow: hidden;
+    }
+
+    .object-frame img {
+      position: absolute;
+      inset: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 580ms var(--ease-silk), transform 780ms var(--ease-silk);
+    }
+
+    .object-frame img.is-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Interactive smoke canvas overlay active on Incensário! */
+    .smoke-canvas {
+      position: absolute;
+      inset: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      z-index: 3;
+      pointer-events: auto;
+      opacity: 0;
+      transition: opacity 420ms ease;
+    }
+
+    .smoke-canvas.is-active { opacity: 1; }
+
+    .obj-name {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      font-weight: 300;
+      line-height: 1.08;
+    }
+
+    .obj-price {
+      margin-top: 10px;
+      font-size: 1.12rem;
+      color: var(--mustard-bright);
+      letter-spacing: 0.06em;
+    }
+
+    .obj-desc {
+      margin-top: 18px;
+      font-size: 0.98rem;
+      line-height: 1.8;
+      font-weight: 300;
+      color: var(--cream-muted);
+      max-width: 48ch;
+    }
+
+    .obj-variants {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .var-chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line-light-strong);
+      font-size: 0.78rem;
+      color: var(--cream-muted);
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .var-chip.is-selected,
+    .var-chip:hover {
+      background-color: var(--cream);
+      border-color: var(--cream);
+      color: var(--espresso);
+    }
+
+    .obj-cta-row {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+    }
+
+    .obj-playful-hint {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-light);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: #F0D6A3;
+    }
+
+    /* =====================================================================
+       SCENE 5 — MONTE O SEU EQUILÍBRIO (INTERACTIVE SCULPTURE + PNG POSTER)
+       ===================================================================== */
+    .scene-builder {
+      background-color: #381219;
+      color: var(--cream);
+      padding-bottom: clamp(72px, 10vh, 120px);
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(36px, 6vw, 84px);
+      align-items: center;
+    }
+
+    .builder-controls {
+      padding: 0;
+    }
+
+    .builder-controls .prose { color: var(--cream-muted); }
+
+    .layer-picker {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .layer-row-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-soft);
+      margin-bottom: 8px;
+    }
+
+    .layer-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-light-strong);
+      font-size: 0.8rem;
+      color: var(--cream-muted);
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+
+    .swatch-btn.is-selected,
+    .swatch-btn:hover {
+      background-color: var(--cream);
+      border-color: var(--cream);
+      color: var(--espresso);
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .builder-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      align-items: center;
+    }
+
+    .poster-preview-wrap {
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: 0 32px 80px rgba(15, 4, 7, 0.55);
+    }
+
+    .poster-preview-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* =====================================================================
+       CLOSING FOOTER (DEEP BURGUNDY NIGHT + PROMINENT LOGO)
+       ===================================================================== */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      background-color: #2B0D12;
+      color: var(--cream-muted);
+      padding: 56px var(--gutter) 64px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .footer-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-brand img {
+      height: 44px;
+      width: auto;
+      align-self: flex-start;
+      filter: brightness(0) invert(0.96);
+    }
+
+    .footer-handle {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: #E8CA94;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover { color: var(--cream); }
+
+    /* =====================================================================
+       DRAWERS & TOAST
+       ===================================================================== */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 12, 14, 0.54);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 300ms ease, visibility 300ms;
+    }
+
+    .scrim.is-open { opacity: 1; visibility: visible; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(430px, 100vw);
+      z-index: 70;
+      background: var(--parchment);
+      color: var(--espresso);
+      padding: 28px clamp(20px, 4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 420ms var(--ease-silk);
+      box-shadow: -20px 0 54px rgba(24, 12, 14, 0.28);
+    }
+
+    .drawer.is-open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .drawer-title {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 300;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 0;
+    }
+
+    .bag-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .bag-thumb {
+      width: 60px;
+      height: 76px;
+      object-fit: cover;
+      border: 1px solid var(--line-dark);
+    }
+
+    .drawer-foot {
+      padding-top: 18px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      z-index: 80;
+      padding: 13px 22px;
+      background: var(--espresso);
+      color: var(--cream);
+      font-size: 0.77rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease, transform 360ms var(--ease-silk);
+      box-shadow: 0 14px 36px rgba(24, 12, 14, 0.34);
+    }
+
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    /* =====================================================================
+       RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 980px) {
+      .topbar-nav,
+      .station-rail { display: none; }
+
+      .voice-layout,
+      .classes-grid,
+      .objects-stage,
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .organic-portrait-wrap { order: -1; max-width: 380px; }
+      .solar-aperture { min-height: 220px; }
+      .class-form { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .axis-actions .btn-primary-dark,
+      .axis-actions .btn-outline-dark {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 0.74rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PERSISTENT LIVING CALDER/MATISSE TEXTURED SCULPTURE CANVAS -->
+  <div class="sculpture-stage" aria-hidden="true">
+    <canvas class="sculpture-canvas" id="sculptureCanvas"></canvas>
+  </div>
+
+  <!-- PRACTICAL TOP NAVIGATION -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#eixo" class="topbar-brand" aria-label="Bonança Yoga — início">
+        <img src="assets/logo-bonanca-clean.png" alt="Bonança Yoga">
+      </a>
+
+      <nav class="topbar-nav" aria-label="Navegação principal">
+        <a href="#voz" class="nav-link">Voz da Carla</a>
+        <a href="#aulas" class="nav-link">Aulas</a>
+        <a href="#acervo" class="nav-link">Acervo</a>
+        <a href="#equilibrio" class="nav-link">Sua Escultura</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="bag-btn" id="openBagBtn" aria-label="Abrir sacola">
+          <span>Sacola</span>
+          <span class="bag-badge tabular" id="bagCount">0</span>
+        </button>
+        <button type="button" class="nav-link" id="openLoginBtn">Entrar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- RIGHT 5-STATION PRACTICAL RAIL -->
+  <nav class="station-rail" id="stationRail" aria-label="Estações da experiência">
+    <a href="#eixo" class="station-dot is-active" data-station="0">
+      <span class="station-label">Eixo</span>
+      <span class="station-pip"></span>
+    </a>
+    <a href="#voz" class="station-dot" data-station="1">
+      <span class="station-label">Voz</span>
+      <span class="station-pip"></span>
+    </a>
+    <a href="#aulas" class="station-dot" data-station="2">
+      <span class="station-label">Aulas</span>
+      <span class="station-pip"></span>
+    </a>
+    <a href="#acervo" class="station-dot" data-station="3">
+      <span class="station-label">Acervo</span>
+      <span class="station-pip"></span>
+    </a>
+    <a href="#equilibrio" class="station-dot" data-station="4">
+      <span class="station-label">Pausa</span>
+      <span class="station-pip"></span>
+    </a>
+  </nav>
+
+  <main>
+    <!-- =================================================================
+         SCENE 1 — DO DESEQUILÍBRIO AO EIXO (TEXTURED PARCHMENT)
+         ================================================================= -->
+    <section class="scene scene-axis" id="eixo" data-scene-idx="0" data-bg="#F2E8D8" data-ink="dark">
+      <div class="scene-inner axis-stack">
+        <div class="axis-brand-crown">
+          <img class="axis-logo" src="assets/logo-bonanca-clean.png" alt="Bonança Yoga">
+        </div>
+
+        <div class="axis-copy-panel">
+          <h1 class="display-title">Onde o movimento encontra <em>o próprio eixo</em>.</h1>
+          <p class="prose">
+            Yoga por Carla Soares, meditações guiadas e objetos de terra e linho — uma pausa viva para sair do ruído e habitar o corpo no seu ritmo.
+          </p>
+          <div class="axis-actions">
+            <a href="#voz" class="btn-primary-dark" id="heroHearCarla">
+              <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><polygon points="5,3 13,8 5,13" fill="currentColor" stroke="none"/></svg>
+              <span>Ouvir a meditação da Carla</span>
+            </a>
+            <a href="#aulas" class="btn-outline-dark">
+              <span>Conhecer as aulas</span>
+              <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="axis-play-bar">
+          <span id="axisStatusText">As formas flutuam soltas ao redor — mova o cursor ou clique para equilibrar.</span>
+          <button type="button" class="axis-toggle-btn" id="balanceBtn">Encontrar o eixo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 2 — O SOL QUE RESPIRA COM A VOZ REAL DA CARLA (DEEP BURGUNDY)
+         ================================================================= -->
+    <section class="scene scene-voice" id="voz" data-scene-idx="1" data-bg="#45161E" data-ink="light">
+      <div class="scene-inner voice-layout">
+        <div class="solar-aperture">
+          <button type="button" class="solar-play-ring" id="solarPlayBtn" aria-label="Reproduzir meditação guiada da Carla">
+            <svg class="svg-icon" id="solarPlaySvg" style="width:28px;height:28px;" viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>
+            <span class="solar-play-label" id="solarPlayLabel">Ouvir Carla</span>
+          </button>
+          <p class="solar-caption">Áudio original com pássaros · Protocolo Segura a Onda</p>
+        </div>
+
+        <div class="voice-card">
+          <audio id="carlaVoiceAudio" preload="metadata" crossorigin="anonymous" src="assets/meditacao-carla-ep1.mp3"></audio>
+
+          <h2 class="display-title">Um sol de <em>mostarda</em> que respira com a voz da Carla.</h2>
+          <p class="prose">
+            Aperte o play no sol ao lado. Esta é a voz real da Carla Soares conduzindo a chegada da primeira meditação guiada da Bonança — observe como as formas suspensas acompanham a cadência da fala e dos pássaros.
+          </p>
+
+          <div class="voice-controls">
+            <canvas class="voice-wave" id="voiceWaveCanvas" aria-hidden="true"></canvas>
+            <div class="scrubber-bar">
+              <div class="scrubber-hit" id="voiceScrubber" role="slider" tabindex="0" aria-label="Progresso da meditação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="scrubber-rail">
+                  <div class="scrubber-progress" id="voiceProgress"></div>
+                </div>
+              </div>
+              <span class="tabular" id="voiceTime" style="font-size:0.78rem;letter-spacing:0.1em;color:var(--cream-muted);">00:00 / --:--</span>
+            </div>
+            <p class="voice-whisper" id="voiceWhisper">“Solte os ombros. Destrave o maxilar. Deixe a respiração pousar.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 3 — FORMAS EM MOVIMENTO: AULAS COM CARLA SOARES (WARM EARTH PARCHMENT)
+         ================================================================= -->
+    <section class="scene scene-classes" id="aulas" data-scene-idx="2" data-bg="#EADBC6" data-ink="dark">
+      <div class="scene-inner classes-grid">
+        <div class="classes-panel">
+          <h2 class="display-title">Aulas com <em>Carla Soares</em>, sem pressa nem performance.</h2>
+          <p class="prose">
+            Toque em uma das três pedras abaixo para escolher o formato que conversa com a sua rotina — o móbile ao fundo acompanha a sua escolha.
+          </p>
+
+          <div class="pebble-tabs" role="tablist" aria-label="Formatos de aula">
+            <button type="button" class="pebble-btn is-selected" role="tab" aria-selected="true" data-pebble="exp" data-color="terracotta">Primeira Prática</button>
+            <button type="button" class="pebble-btn" role="tab" aria-selected="false" data-pebble="semanal" data-color="mustard">Estúdio Rio &amp; Ao Vivo</button>
+            <button type="button" class="pebble-btn" role="tab" aria-selected="false" data-pebble="trilhas" data-color="burgundy">Trilhas &amp; Segura a Onda</button>
+          </div>
+
+          <div class="pebble-detail">
+            <h3 class="pebble-detail-title" id="pebbleTitle">Primeira Prática · Aula Experimental</h3>
+            <p class="pebble-detail-meta" id="pebbleMeta">Convite acolhedor · Presencial no Rio ou Online</p>
+            <p class="pebble-detail-desc" id="pebbleDesc">
+              Uma aula desenhada para você sentir a voz, o ritmo e o cuidado da Carla Soares sem pressão — mesmo se nunca tiver pisado em um tapete de yoga.
+            </p>
+          </div>
+
+          <form class="class-form" id="classForm">
+            <input type="text" class="earth-input" id="cName" placeholder="Seu nome" required aria-label="Seu nome">
+            <input type="text" class="earth-input" id="cContact" placeholder="WhatsApp ou e-mail" required aria-label="WhatsApp ou e-mail">
+            <button type="submit" class="btn-primary-dark">Quero conhecer</button>
+          </form>
+          <p class="form-feedback" id="classFeedback" aria-live="polite"></p>
+        </div>
+
+        <div class="organic-portrait-wrap">
+          <div class="organic-portrait">
+            <img src="assets/pratica-carla.jpg" alt="Carla Soares sentada em prática matinal de yoga sobre tapete de fibra natural com luz quente">
+          </div>
+          <p class="portrait-note">@bonanca.yoga · por Carla Soares</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 4 — CONSTELAÇÃO DE OBJETOS (TERRACOTTA / EARTH / MUSTARD / BURGUNDY)
+         ================================================================= -->
+    <section class="scene scene-objects" id="acervo" data-scene-idx="3" data-bg="#9A4024" data-ink="light">
+      <div class="scene-inner objects-shell">
+        <div class="objects-top">
+          <div>
+            <h2 class="display-title">Objetos de <em>terra, linho e som</em>.</h2>
+            <p class="prose" style="margin-top:10px;color:var(--cream-muted);">
+              Cada matéria transforma a luz e o movimento da sala. Experimente o incensário com o dedo e ouça o timbre do sino.
+            </p>
+          </div>
+
+          <div class="object-pills" role="tablist" aria-label="Peças do acervo">
+            <button type="button" class="obj-pill is-active" role="tab" aria-selected="true" data-obj="linho">Linho Cru</button>
+            <button type="button" class="obj-pill" role="tab" aria-selected="false" data-obj="cortica">Cortiça</button>
+            <button type="button" class="obj-pill" role="tab" aria-selected="false" data-obj="incensario">Incensário Grés</button>
+            <button type="button" class="obj-pill" role="tab" aria-selected="false" data-obj="sino">Sino de Latão</button>
+          </div>
+        </div>
+
+        <div class="objects-stage">
+          <div class="object-frame" id="objectFrame">
+            <img class="is-visible" data-oimg="linho" src="assets/prod-linho.jpg" alt="Conjunto de vestuário em linho cru areia e terracota sobre travertino">
+            <img data-oimg="cortica" src="assets/prod-cortica.jpg" alt="Blocos de cortiça portuguesa sobre base de argila terracota">
+            <img data-oimg="incensario" src="assets/prod-incensario.jpg" alt="Incensário em cerâmica grés cru com fumaça suave">
+            <img data-oimg="sino" src="assets/prod-sino.jpg" alt="Sino de latão escovado sobre linho natural">
+            <canvas class="smoke-canvas" id="smokeCanvas" aria-hidden="true"></canvas>
+          </div>
+
+          <div>
+            <h3 class="obj-name" id="objName">Conjunto Linho Cru Bonança</h3>
+            <p class="obj-price tabular" id="objPrice">R$ 420</p>
+            <p class="obj-desc" id="objDesc">
+              Blusa transpassada e calça fluida em 100% linho lavado. Trama aberta que respira com o corpo durante a aula e acompanha o resto do dia com conforto silencioso.
+            </p>
+
+            <div class="obj-variants" id="objVariants"></div>
+
+            <div class="obj-cta-row">
+              <button type="button" class="btn-primary-gold" id="addObjBtn">
+                <span>Colocar na sacola</span>
+                <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+              </button>
+              <button type="button" class="btn-outline-light" id="bellSoundBtn" style="display:none;">
+                <span>Tocar o sino</span>
+              </button>
+            </div>
+
+            <p class="obj-playful-hint" id="objHint">
+              Pigmento terracota queimada · toque leve de tecido natural
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 5 — MONTE O SEU EQUILÍBRIO (INTERACTIVE SCULPTURE + PNG CARD)
+         ================================================================= -->
+    <section class="scene scene-builder" id="equilibrio" data-scene-idx="4" data-bg="#381219" data-ink="light">
+      <div class="scene-inner builder-grid">
+        <div class="builder-controls">
+          <h2 class="display-title">Monte a sua <em>escultura de pausa</em>.</h2>
+          <p class="prose">
+            Empilhe três formas que representam o seu momento hoje. A Bonança cria na hora um pôster exclusivo em textura de papel com uma prática do <em>Protocolo Segura a Onda</em> para salvar ou compartilhar.
+          </p>
+
+          <div class="layer-picker">
+            <div>
+              <p class="layer-row-label">Base · O que sustenta o dia</p>
+              <div class="layer-swatches" data-layer="base">
+                <button type="button" class="swatch-btn is-selected" data-val="terracota"><span class="swatch-dot" style="background:#B24C2B"></span>Terracota · Firmeza</button>
+                <button type="button" class="swatch-btn" data-val="bordo"><span class="swatch-dot" style="background:#541B24"></span>Bordô · Profundidade</button>
+                <button type="button" class="swatch-btn" data-val="terra"><span class="swatch-dot" style="background:#8C6549"></span>Terra · Raiz</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="layer-row-label">Centro · O ritmo do momento</p>
+              <div class="layer-swatches" data-layer="mid">
+                <button type="button" class="swatch-btn is-selected" data-val="mostarda"><span class="swatch-dot" style="background:#D2982A"></span>Mostarda · Calor</button>
+                <button type="button" class="swatch-btn" data-val="terra"><span class="swatch-dot" style="background:#987153"></span>Argila · Pausa</button>
+                <button type="button" class="swatch-btn" data-val="terracota"><span class="swatch-dot" style="background:#B24C2B"></span>Barro · Presença</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="layer-row-label">Topo · O que pede espaço</p>
+              <div class="layer-swatches" data-layer="top">
+                <button type="button" class="swatch-btn is-selected" data-val="5x5x5"><span class="swatch-dot" style="background:#E2AE42"></span>Respiração 5×5×5</button>
+                <button type="button" class="swatch-btn" data-val="bhramari"><span class="swatch-dot" style="background:#B24C2B"></span>Som Bhramari</button>
+                <button type="button" class="swatch-btn" data-val="sopro"><span class="swatch-dot" style="background:#541B24"></span>Sopro Ha</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-actions">
+            <button type="button" class="btn-primary-gold" id="downloadSculptureBtn">
+              <span>Baixar pôster PNG</span>
+              <svg class="svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v8M4.5 7.5 8 11l3.5-3.5M3 13h10"/></svg>
+            </button>
+            <a href="#aulas" class="btn-outline-light">Agendar aula com Carla</a>
+          </div>
+        </div>
+
+        <div class="poster-preview-wrap">
+          <canvas class="poster-preview-canvas" id="builderCanvas" width="840" height="1120" aria-label="Pôster personalizado da sua escultura Bonança Yoga"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-bonanca-clean.png" alt="Bonança Yoga">
+        <span class="footer-handle">@bonanca.yoga · por Carla Soares</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#eixo">Eixo</a>
+        <a href="#voz">Meditação</a>
+        <a href="#aulas">Aulas</a>
+        <a href="#acervo">Acervo</a>
+        <button type="button" id="footerLoginBtn">Área da Aluna</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWERS -->
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Sua sacola Bonança" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="drawer-title">Sua sacola</h2>
+      <button type="button" data-close-drawer aria-label="Fechar sacola" style="padding:8px;">
+        <svg class="svg-icon" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="bagItems"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;">
+        <span style="font-size:0.76rem;letter-spacing:0.13em;text-transform:uppercase;color:var(--espresso-muted);">Subtotal</span>
+        <span class="tabular" id="bagTotal" style="font-family:var(--serif);font-size:1.75rem;">R$ 0</span>
+      </div>
+      <button type="button" class="btn-primary-dark" id="checkoutBtn" style="width:100%;">Finalizar pedido (simulação)</button>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="loginDrawer" role="dialog" aria-modal="true" aria-label="Área da Aluna" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="drawer-title">Área da Aluna</h2>
+      <button type="button" data-close-drawer aria-label="Fechar acesso" style="padding:8px;">
+        <svg class="svg-icon" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <p style="font-size:0.94rem;color:var(--espresso-muted);line-height:1.7;margin-bottom:26px;">
+        Entre para acessar suas práticas gravadas, meditações guiadas e os encontros ao vivo com a Carla Soares.
+      </p>
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:20px;">
+        <input type="email" class="earth-input" placeholder="E-mail cadastrado" required aria-label="E-mail cadastrado">
+        <input type="password" class="earth-input" placeholder="Sua senha" required aria-label="Sua senha">
+        <button type="submit" class="btn-primary-dark" style="margin-top:8px;">Entrar no espaço</button>
+      </form>
+      <p class="form-feedback" id="loginFeedback"></p>
+    </div>
+    <div class="drawer-foot">
+      <p style="font-size:0.86rem;color:var(--espresso-muted);">
+        Primeira vez aqui?
+        <a href="#aulas" id="loginGoClass" style="text-decoration:underline;text-underline-offset:3px;color:var(--espresso);margin-left:6px;">Conhecer a aula da Carla</a>
+      </p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
+      }
+
+      /* ===================================================================
+         PROCEDURAL COTTON-PAPER & MINERAL CLAY TEXTURE GENERATOR (ZERO GREEN!)
+         =================================================================== */
+      function createPaperPattern(ctx) {
+        const tile = document.createElement("canvas");
+        tile.width = 180;
+        tile.height = 180;
+        const g = tile.getContext("2d");
+        const img = g.createImageData(180, 180);
+        const d = img.data;
+        let seed = 4219;
+        for (let i = 0; i < d.length; i += 4) {
+          seed = (seed * 16807) % 2147483647;
+          const v = (seed % 255);
+          // Warm earthy speckles & linen fiber grain
+          d[i] = 115 + (v % 45);
+          d[i + 1] = 88 + (v % 35);
+          d[i + 2] = 68 + (v % 26);
+          d[i + 3] = (v % 19) + 4;
+        }
+        g.putImageData(img, 0, 0);
+        // Add subtle organic fibers
+        g.strokeStyle = "rgba(92, 62, 42, 0.045)";
+        g.lineWidth = 0.7;
+        for (let k = 0; k < 24; k++) {
+          const x = (k * 37) % 180;
+          const y = (k * 61) % 180;
+          g.beginPath();
+          g.moveTo(x, y);
+          g.lineTo(x + ((k % 3) - 1) * 16, y + 9);
+          g.stroke();
+        }
+        return ctx.createPattern(tile, "repeat");
+      }
+
+      /* ===================================================================
+         1. FIXED LIVING CALDER/MATISSE SCULPTURE ENGINE (5 ORGANIC FORMS)
+         =================================================================== */
+      const canvas = document.getElementById("sculptureCanvas");
+      const ctx = canvas.getContext("2d");
+      const paperPattern = createPaperPattern(ctx);
+
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let activeScene = 0;
+      let isBalanced = false;
+      let voiceEnergy = 0;
+      let bellRipples = [];
+      let pointer = { x: 0.5, y: 0.5 };
+      let pebbleImpulse = 0;
+
+      // 5 sculpted organic paper-cutout forms in Burgundy, Terracotta, Mustard, Earth & Espresso Wire
+      const FORMS = [
+        { id: "bordo",     kind: "stone",    color: "#541B24", rx: 118, ry: 72,  x: 0.20, y: 0.26, rot: -0.35, vx: 0, vy: 0, vrot: 0 },
+        { id: "terracota", kind: "arch",     color: "#B24C2B", rx: 102, ry: 88,  x: 0.80, y: 0.30, rot: 0.42,  vx: 0, vy: 0, vrot: 0 },
+        { id: "mostarda",  kind: "sun",      color: "#D2982A", rx: 78,  ry: 78,  x: 0.76, y: 0.74, rot: 0.12,  vx: 0, vy: 0, vrot: 0 },
+        { id: "terra",     kind: "pebble",   color: "#987153", rx: 94,  ry: 58,  x: 0.22, y: 0.72, rot: -0.22, vx: 0, vy: 0, vrot: 0 },
+        { id: "anel",      kind: "ring",     color: "#C88E26", rx: 148, ry: 148, x: 0.50, y: 0.50, rot: 0.0,   vx: 0, vy: 0, vrot: 0 }
+      ];
+
+      function getSceneTargets(sceneIdx, t) {
+        const mobileNarrow = W < 900;
+        // Scene 0: Off-axis drifting Calder mobile -> or Perfectly Balanced Stone Cairn when isBalanced!
+        if (sceneIdx === 0) {
+          if (isBalanced) {
+            return [
+              { x: 0.50, y: 0.72, rot: 0.01 * Math.sin(t * 1.1), s: 1.05 }, // Burgundy heavy base
+              { x: 0.50, y: 0.56, rot: -0.02 * Math.sin(t * 1.3), s: 0.94 }, // Terracotta arch
+              { x: 0.50, y: 0.30, rot: t * 0.06, s: 0.92 },                  // Mustard sun behind logo
+              { x: 0.50, y: 0.44, rot: 0.02 * Math.cos(t * 1.2), s: 0.88 },  // Earth middle stone
+              { x: 0.50, y: 0.50, rot: t * 0.05, s: 1.25 }                   // Fine brass mobile orbit
+            ];
+          }
+          return [
+            { x: 0.16 + Math.sin(t * 0.42) * 0.03, y: 0.25 + Math.cos(t * 0.36) * 0.03, rot: -0.4 + Math.sin(t * 0.4) * 0.15, s: 1.05 },
+            { x: 0.84 + Math.cos(t * 0.38) * 0.03, y: 0.28 + Math.sin(t * 0.44) * 0.03, rot: 0.5 + Math.cos(t * 0.35) * 0.15, s: 1.02 },
+            { x: 0.80 + Math.sin(t * 0.48) * 0.025, y: 0.77 + Math.cos(t * 0.34) * 0.03, rot: t * 0.1, s: 0.96 },
+            { x: 0.18 + Math.cos(t * 0.45) * 0.03, y: 0.76 + Math.sin(t * 0.40) * 0.025, rot: -0.28 + Math.sin(t * 0.32) * 0.12, s: 1.0 },
+            { x: 0.50, y: 0.50, rot: t * 0.08, s: 1.55 }
+          ];
+        }
+        // Scene 1: Orbiting Mobile around Carla's Living Voice Sun on the left!
+        if (sceneIdx === 1) {
+          const cx = mobileNarrow ? 0.50 : 0.28;
+          const cy = mobileNarrow ? 0.26 : 0.50;
+          const pulse = 1 + voiceEnergy * 0.22;
+          return [
+            { x: cx - 0.16, y: cy + 0.24, rot: -0.25 + Math.sin(t * 0.5) * 0.1, s: 1.15 },
+            { x: cx + 0.15, y: cy - 0.22, rot: 0.35 + Math.cos(t * 0.45) * 0.1, s: 0.86 * pulse },
+            { x: cx,        y: cy,        rot: t * 0.14, s: 1.52 * pulse },
+            { x: cx - 0.14, y: cy - 0.18, rot: -0.4 + Math.sin(t * 0.4) * 0.12, s: 0.72 },
+            { x: cx,        y: cy,        rot: -t * 0.12, s: 1.65 * pulse }
+          ];
+        }
+        // Scene 2: Framing Carla's Classes — playful floating counterbalance
+        if (sceneIdx === 2) {
+          const shift = pebbleImpulse * 0.03;
+          return [
+            { x: 0.10, y: 0.82 + shift, rot: -0.2, s: 1.1 },
+            { x: 0.88, y: 0.22 - shift, rot: 0.35, s: 1.08 },
+            { x: 0.78, y: 0.78 + shift, rot: t * 0.08, s: 0.92 },
+            { x: 0.12, y: 0.24 - shift, rot: 0.18, s: 0.88 },
+            { x: 0.72, y: 0.48,         rot: t * 0.06, s: 1.35 }
+          ];
+        }
+        // Scene 3: Constellation of Objects — warm grounded balance
+        if (sceneIdx === 3) {
+          return [
+            { x: 0.12, y: 0.22, rot: -0.3, s: 1.12 },
+            { x: 0.88, y: 0.78, rot: 0.4, s: 1.20 },
+            { x: 0.86, y: 0.20, rot: t * 0.07, s: 0.88 },
+            { x: 0.14, y: 0.80, rot: 0.15, s: 0.96 },
+            { x: 0.50, y: 0.50, rot: -t * 0.04, s: 1.85 }
+          ];
+        }
+        // Scene 4: Peaceful Night Burgundy Finale — slow crescent harmony
+        return [
+          { x: 0.14, y: 0.76, rot: -0.15, s: 1.18 },
+          { x: 0.86, y: 0.28, rot: 0.28, s: 0.95 },
+          { x: 0.72, y: 0.18, rot: t * 0.05, s: 0.84 },
+          { x: 0.20, y: 0.24, rot: 0.12, s: 0.82 },
+          { x: 0.50, y: 0.52, rot: t * 0.03, s: 1.75 }
+        ];
+      }
+
+      function drawOrganicShape(f, px, py, scale) {
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(f.rot);
+        ctx.scale(scale, scale);
+
+        if (f.kind === "ring") {
+          // Calder delicate mobile brass wire & counterweight dot
+          ctx.strokeStyle = activeScene === 0 || activeScene === 2
+            ? "rgba(36, 24, 21, 0.20)"
+            : "rgba(226, 174, 66, 0.32)";
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, f.rx, f.ry * 0.72, 0.22, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = "#E2AE42";
+          ctx.beginPath();
+          ctx.arc(f.rx * Math.cos(0.6), f.ry * 0.72 * Math.sin(0.6), 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          return;
+        }
+
+        ctx.beginPath();
+        if (f.kind === "stone") {
+          // Asymmetric smooth Matisse river-stone cutout
+          ctx.moveTo(-f.rx * 0.88, -f.ry * 0.1);
+          ctx.bezierCurveTo(-f.rx * 0.95, -f.ry * 0.88, f.rx * 0.38, -f.ry * 1.05, f.rx * 0.86, -f.ry * 0.34);
+          ctx.bezierCurveTo(f.rx * 1.08, f.ry * 0.24, f.rx * 0.62, f.ry * 0.95, -f.rx * 0.18, f.ry * 0.88);
+          ctx.bezierCurveTo(-f.rx * 0.78, f.ry * 0.82, -f.rx * 0.84, f.ry * 0.32, -f.rx * 0.88, -f.ry * 0.1);
+        } else if (f.kind === "arch") {
+          // Terracotta clay crescent / Matisse arch
+          ctx.moveTo(-f.rx * 0.8, f.ry * 0.55);
+          ctx.bezierCurveTo(-f.rx * 0.95, -f.ry * 0.85, f.rx * 0.85, -f.ry * 0.95, f.rx * 0.82, f.ry * 0.45);
+          ctx.bezierCurveTo(f.rx * 0.42, f.ry * 0.78, -f.rx * 0.38, f.ry * 0.86, -f.rx * 0.8, f.ry * 0.55);
+        } else if (f.kind === "sun") {
+          // Slightly hand-drawn organic mustard solar disc
+          const pts = 24;
+          for (let i = 0; i <= pts; i++) {
+            const a = (i / pts) * Math.PI * 2;
+            const r = f.rx * (1 + 0.045 * Math.sin(a * 3 + 0.6));
+            const sx = Math.cos(a) * r;
+            const sy = Math.sin(a) * r;
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+        } else {
+          // Organic clay pebble
+          ctx.moveTo(-f.rx * 0.9, 0);
+          ctx.bezierCurveTo(-f.rx * 0.75, -f.ry * 0.95, f.rx * 0.68, -f.ry * 0.92, f.rx * 0.92, -f.ry * 0.06);
+          ctx.bezierCurveTo(f.rx * 0.86, f.ry * 0.86, -f.rx * 0.58, f.ry * 0.96, -f.rx * 0.9, 0);
+        }
+        ctx.closePath();
+
+        // Warm soft elevation shadow
+        ctx.shadowColor = "rgba(24, 10, 8, 0.16)";
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 14;
+        ctx.fillStyle = f.color;
+        ctx.fill();
+
+        // Stamp tactile paper/clay mineral texture INSIDE the shape
+        ctx.shadowColor = "transparent";
+        ctx.save();
+        ctx.clip();
+        if (paperPattern) {
+          ctx.fillStyle = paperPattern;
+          ctx.fillRect(-f.rx * 1.3, -f.ry * 1.3, f.rx * 2.6, f.ry * 2.6);
+        }
+        ctx.restore();
+
+        // Fine ink edge accent
+        ctx.strokeStyle = "rgba(246, 239, 226, 0.18)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function resizeSculpture() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(W * dpr));
+        canvas.height = Math.max(1, Math.floor(H * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function renderSculpture(now) {
+        const t = now * 0.001;
+        ctx.clearRect(0, 0, W, H);
+
+        // Full-bleed tactile mineral paper texture over the entire viewport!
+        if (paperPattern) {
+          ctx.fillStyle = paperPattern;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // Subtle warm golden plumb-line when balanced in Scene 1
+        if (activeScene === 0 && isBalanced) {
+          ctx.save();
+          ctx.strokeStyle = "rgba(178, 76, 43, 0.34)";
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 6]);
+          ctx.beginPath();
+          ctx.moveTo(W * 0.5, 86);
+          ctx.lineTo(W * 0.5, H - 56);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const targets = getSceneTargets(activeScene, t);
+        const baseScale = Math.min(1, W / 1180);
+        pebbleImpulse *= 0.94;
+
+        // Draw delicate Calder balance wire connecting forms 0 -> 3 -> 1
+        ctx.save();
+        ctx.strokeStyle = (activeScene === 0 || activeScene === 2)
+          ? "rgba(36, 24, 21, 0.14)"
+          : "rgba(246, 239, 226, 0.18)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(FORMS[0].x * W, FORMS[0].y * H);
+        ctx.quadraticCurveTo(FORMS[3].x * W, FORMS[3].y * H, FORMS[1].x * W, FORMS[1].y * H);
+        ctx.stroke();
+        ctx.restore();
+
+        FORMS.forEach((f, idx) => {
+          const tg = targets[idx];
+          const pxOffset = (pointer.x - 0.5) * (idx % 2 === 0 ? 0.018 : -0.014);
+          const pyOffset = (pointer.y - 0.5) * (idx % 2 === 0 ? 0.014 : -0.012);
+
+          // Gentle spring physics
+          const tx = tg.x + pxOffset;
+          const ty = tg.y + pyOffset;
+          f.vx = (f.vx + (tx - f.x) * 0.045) * 0.78;
+          f.vy = (f.vy + (ty - f.y) * 0.045) * 0.78;
+          f.x += f.vx;
+          f.y += f.vy;
+          f.rot += (tg.rot - f.rot) * 0.06;
+
+          drawOrganicShape(f, f.x * W, f.y * H, Math.max(0.58, baseScale) * tg.s);
+        });
+
+        // Expanding golden sound ripples when the brass bell rings!
+        for (let i = bellRipples.length - 1; i >= 0; i--) {
+          const rp = bellRipples[i];
+          rp.r += 4.2;
+          rp.alpha *= 0.975;
+          ctx.save();
+          ctx.strokeStyle = "rgba(226, 174, 66, " + rp.alpha.toFixed(3) + ")";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+          if (rp.alpha < 0.015) bellRipples.splice(i, 1);
+        }
+
+        if (!prefersReduced) {
+          requestAnimationFrame(renderSculpture);
+        }
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = e.clientX / Math.max(1, W);
+        pointer.y = e.clientY / Math.max(1, H);
+      }, { passive: true });
+
+      window.addEventListener("resize", resizeSculpture, { passive: true });
+      resizeSculpture();
+      requestAnimationFrame(renderSculpture);
+
+      /* Scene 1 balance toggle */
+      const balanceBtn = document.getElementById("balanceBtn");
+      const axisStatusText = document.getElementById("axisStatusText");
+
+      function toggleBalance(forceState) {
+        isBalanced = typeof forceState === "boolean" ? forceState : !isBalanced;
+        balanceBtn.classList.toggle("is-balanced", isBalanced);
+        balanceBtn.textContent = isBalanced ? "Soltar o móbile" : "Encontrar o eixo";
+        axisStatusText.textContent = isBalanced
+          ? "As formas encontraram o eixo. Role devagar para atravessar a experiência."
+          : "As formas flutuam soltas ao redor — mova o cursor ou clique para equilibrar.";
+      }
+
+      balanceBtn.addEventListener("click", () => toggleBalance());
+
+      /* ===================================================================
+         2. SCROLL SCENE OBSERVER (MORPHS BACKGROUND + HEADER + STATION RAIL)
+         =================================================================== */
+      const topbar = document.getElementById("topbar");
+      const stationRail = document.getElementById("stationRail");
+      const scenes = Array.from(document.querySelectorAll(".scene"));
+      const stationDots = Array.from(document.querySelectorAll(".station-dot"));
+
+      function applySceneMood(sec) {
+        activeScene = Number(sec.dataset.sceneIdx) || 0;
+        const bg = sec.dataset.bg || "#F2E8D8";
+        const lightInk = sec.dataset.ink === "light";
+        document.documentElement.style.setProperty("--stage-bg", bg);
+        document.body.style.backgroundColor = bg;
+        topbar.classList.toggle("is-light-ink", lightInk);
+        stationRail.classList.toggle("is-light-ink", lightInk);
+
+        stationDots.forEach((d) => {
+          d.classList.toggle("is-active", Number(d.dataset.station) === activeScene);
+        });
+      }
+
+      function onScroll() {
+        topbar.classList.toggle("is-scrolled", window.scrollY > 36);
+        const probe = window.scrollY + window.innerHeight * 0.44;
+        for (const sec of scenes) {
+          if (probe >= sec.offsetTop && probe < sec.offsetTop + sec.offsetHeight) {
+            if (activeScene !== Number(sec.dataset.sceneIdx)) {
+              applySceneMood(sec);
+            }
+            break;
+          }
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      applySceneMood(scenes[0]);
+
+      /* ===================================================================
+         3. SCENE 2 — REAL CARLA MP3 MEDITATION PLAYER + LIVE SOLAR ENERGY
+         =================================================================== */
+      const carlaAudio = document.getElementById("carlaVoiceAudio");
+      const solarPlayBtn = document.getElementById("solarPlayBtn");
+      const solarPlaySvg = document.getElementById("solarPlaySvg");
+      const solarPlayLabel = document.getElementById("solarPlayLabel");
+      const voiceScrubber = document.getElementById("voiceScrubber");
+      const voiceProgress = document.getElementById("voiceProgress");
+      const voiceTime = document.getElementById("voiceTime");
+      const voiceWhisper = document.getElementById("voiceWhisper");
+      const waveCanvas = document.getElementById("voiceWaveCanvas");
+      const wCtx = waveCanvas.getContext("2d");
+
+      const WHISPERS = [
+        "“Solte os ombros. Destrave o maxilar. Deixe a respiração pousar.”",
+        "“Perceba o ar entrando devagar pelas narinas, sem pressa.”",
+        "“Sinta o peso do corpo acomodado na terra.”",
+        "“A bonança nasce no intervalo entre uma respiração e outra.”"
+      ];
+
+      let vAudioCtx = null;
+      let vAnalyser = null;
+      let vBins = null;
+      let vWaveRaf = null;
+
+      function fmt(sec) {
+        if (!isFinite(sec) || sec < 0) return "00:00";
+        return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(Math.floor(sec % 60)).padStart(2, "0");
+      }
+
+      function resizeWave() {
+        const r = waveCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        waveCanvas.width = Math.max(1, Math.floor(r.width * dpr));
+        waveCanvas.height = Math.max(1, Math.floor(r.height * dpr));
+        wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawWave(performance.now());
+      }
+
+      function initAnalyser() {
+        if (vAnalyser) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          vAudioCtx = new Ctx();
+          const src = vAudioCtx.createMediaElementSource(carlaAudio);
+          vAnalyser = vAudioCtx.createAnalyser();
+          vAnalyser.fftSize = 128;
+          src.connect(vAnalyser);
+          vAnalyser.connect(vAudioCtx.destination);
+          vBins = new Uint8Array(vAnalyser.frequencyBinCount);
+        } catch (_) {
+          vAnalyser = null;
+        }
+      }
+
+      function drawWave(now) {
+        const w = waveCanvas.clientWidth;
+        const h = waveCanvas.clientHeight;
+        if (!w || !h) return;
+        wCtx.clearRect(0, 0, w, h);
+
+        const playing = !carlaAudio.paused;
+        if (playing && vAnalyser && vBins) {
+          vAnalyser.getByteFrequencyData(vBins);
+          let sum = 0;
+          for (let i = 0; i < vBins.length; i++) sum += vBins[i];
+          voiceEnergy = Math.max(0.14, (sum / vBins.length) / 130);
+        } else if (playing) {
+          voiceEnergy = 0.25 + 0.15 * Math.sin(now * 0.004);
+        } else {
+          voiceEnergy *= 0.9;
+        }
+
+        const mid = h / 2;
+        const t = now * 0.0024;
+        for (let r = 0; r < 3; r++) {
+          wCtx.beginPath();
+          const amp = (playing ? 19 : 3.5) * Math.max(0.25, voiceEnergy) * (1 - r * 0.25);
+          for (let x = 0; x <= w; x += 6) {
+            const env = Math.sin((x / w) * Math.PI);
+            const y = mid + Math.sin(x * 0.022 + t * (1 + r * 0.35) + r * 1.5) * amp * env;
+            if (x === 0) wCtx.moveTo(x, y);
+            else wCtx.lineTo(x, y);
+          }
+          wCtx.strokeStyle = r === 0
+            ? "rgba(226, 174, 66, 0.95)"
+            : r === 1
+              ? "rgba(246, 239, 226, 0.44)"
+              : "rgba(178, 76, 43, 0.55)";
+          wCtx.lineWidth = r === 0 ? 1.6 : 1;
+          wCtx.stroke();
+        }
+
+        if (playing) vWaveRaf = requestAnimationFrame(drawWave);
+        else vWaveRaf = null;
+      }
+
+      function syncVoiceUI() {
+        const playing = !carlaAudio.paused;
+        solarPlayBtn.classList.toggle("is-playing", playing);
+        solarPlayLabel.textContent = playing ? "Pausar" : "Ouvir Carla";
+        solarPlaySvg.innerHTML = playing
+          ? '<rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/>'
+          : '<polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/>';
+        if (playing && !vWaveRaf) vWaveRaf = requestAnimationFrame(drawWave);
+        else if (!playing) drawWave(performance.now());
+      }
+
+      async function toggleVoice() {
+        initAnalyser();
+        if (vAudioCtx && vAudioCtx.state === "suspended") {
+          try { await vAudioCtx.resume(); } catch (_) {}
+        }
+        if (carlaAudio.paused) {
+          try {
+            await carlaAudio.play();
+            syncVoiceUI();
+          } catch (_) {
+            showToast("Toque no sol para iniciar o áudio");
+          }
+        } else {
+          carlaAudio.pause();
+          syncVoiceUI();
+        }
+      }
+
+      solarPlayBtn.addEventListener("click", toggleVoice);
+      document.getElementById("heroHearCarla").addEventListener("click", () => {
+        setTimeout(() => { if (carlaAudio.paused) toggleVoice(); }, 460);
+      });
+
+      carlaAudio.addEventListener("loadedmetadata", () => {
+        voiceTime.textContent = "00:00 / " + fmt(carlaAudio.duration);
+      });
+
+      carlaAudio.addEventListener("timeupdate", () => {
+        const dur = carlaAudio.duration || 1;
+        const pct = Math.min(100, (carlaAudio.currentTime / dur) * 100);
+        voiceProgress.style.width = pct + "%";
+        voiceScrubber.setAttribute("aria-valuenow", String(Math.round(pct)));
+        voiceTime.textContent = fmt(carlaAudio.currentTime) + " / " + fmt(carlaAudio.duration);
+        voiceWhisper.textContent = WHISPERS[Math.floor(carlaAudio.currentTime / 14) % WHISPERS.length];
+      });
+
+      carlaAudio.addEventListener("ended", syncVoiceUI);
+
+      voiceScrubber.addEventListener("click", (e) => {
+        if (!isFinite(carlaAudio.duration)) return;
+        const r = voiceScrubber.getBoundingClientRect();
+        carlaAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * carlaAudio.duration;
+      });
+
+      window.addEventListener("resize", resizeWave, { passive: true });
+      resizeWave();
+
+      /* ===================================================================
+         4. SCENE 3 — LUDIC PEBBLE CLASS SELECTOR
+         =================================================================== */
+      const PEBBLES = {
+        exp: {
+          title: "Primeira Prática · Aula Experimental",
+          meta: "Convite acolhedor · Presencial no Rio ou Online",
+          desc: "Uma aula desenhada para você sentir a voz, o ritmo e o cuidado da Carla Soares sem pressão — mesmo se nunca tiver pisado em um tapete de yoga."
+        },
+        semanal: {
+          title: "Práticas Semanais em Grupo Pequeno",
+          meta: "Terças & Quintas · Estúdio Rio e Ao Vivo",
+          desc: "Encontros regulares de respiração, mobilidade, Surya Namaskar e relaxamento com olhar próximo e adaptações reais para o seu corpo."
+        },
+        trilhas: {
+          title: "Trilhas Guiadas & Protocolo Segura a Onda",
+          meta: "No seu ritmo · Meditações e Práticas Gravadas",
+          desc: "Acesso às meditações com a voz da Carla, séries de alongamento para quem corre e técnicas de respiração para desacelerar em qualquer dia."
+        }
+      };
+
+      let selectedPebble = "exp";
+      const pebbleTitle = document.getElementById("pebbleTitle");
+      const pebbleMeta = document.getElementById("pebbleMeta");
+      const pebbleDesc = document.getElementById("pebbleDesc");
+
+      document.querySelectorAll(".pebble-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pebble-btn").forEach((b) => {
+            b.classList.remove("is-selected");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-selected");
+          btn.setAttribute("aria-selected", "true");
+          selectedPebble = btn.dataset.pebble;
+          const p = PEBBLES[selectedPebble];
+          pebbleTitle.textContent = p.title;
+          pebbleMeta.textContent = p.meta;
+          pebbleDesc.textContent = p.desc;
+          pebbleImpulse = selectedPebble === "exp" ? -1 : selectedPebble === "semanal" ? 1 : -0.6;
+        });
+      });
+
+      document.getElementById("classForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nm = document.getElementById("cName").value.trim() || "visitante";
+        document.getElementById("classFeedback").textContent =
+          "Obrigada, " + nm + ". Registramos seu interesse em \"" + PEBBLES[selectedPebble].title + "\" (simulação).";
+        showToast("Convite enviado para Carla Soares");
+        e.target.reset();
+      });
+
+      /* ===================================================================
+         5. SCENE 4 — OBJECTS CONSTELLATION + LIVE INTERACTIVE SMOKE + BRASS BELL
+         =================================================================== */
+      const OBJECTS = {
+        linho: {
+          name: "Conjunto Linho Cru Bonança",
+          price: 420,
+          img: "assets/prod-linho.jpg",
+          bg: "#9A4024",
+          desc: "Blusa transpassada e calça fluida em 100% linho lavado. Trama aberta que respira com o corpo durante a aula e acompanha o resto do dia com conforto silencioso.",
+          variants: ["Areia · P/M", "Areia · M/G", "Terracota · P/M", "Terracota · M/G"],
+          hint: "Pigmento terracota queimada · toque leve de tecido natural",
+          smoke: false,
+          bell: false
+        },
+        cortica: {
+          name: "Bloco de Cortiça Portuguesa",
+          price: 168,
+          img: "assets/prod-cortica.jpg",
+          bg: "#7B573E",
+          desc: "Cortiça natural de alta densidade com toque morno e bordas chanfradas. Estabilidade firme para alongar com segurança em posturas de abertura e na meditação sentada.",
+          variants: ["Unidade", "Par (2 un.)"],
+          hint: "Pigmento terra crua · apoio orgânico e quente ao toque",
+          smoke: false,
+          bell: false
+        },
+        incensario: {
+          name: "Incensário em Grés Artesanal",
+          price: 145,
+          img: "assets/prod-incensario.jpg",
+          bg: "#8A5F20",
+          desc: "Modelado à mão em argila natural queimada em alta temperatura. Cada peça guarda pequenas marcas dos dedos e variações minerais do forno.",
+          variants: ["Barro cru", "Areia mineral"],
+          hint: "Passe o mouse ou o dedo sobre a imagem ao lado — a fumaça se desvia suavemente do seu toque.",
+          smoke: true,
+          bell: false
+        },
+        sino: {
+          name: "Sino de Latão · Abertura",
+          price: 190,
+          img: "assets/prod-sino.jpg",
+          bg: "#4A1821",
+          desc: "Latão maciço escovado de timbre límpido e longa sustentação. Um gesto físico simples para marcar o instante em que a sua pausa começa.",
+          variants: ["Latão escovado", "Com pedra de rio"],
+          hint: "Pigmento bordô crepúsculo · toque em \"Tocar o sino\" para ouvir o timbre e ver o som se expandir.",
+          smoke: false,
+          bell: true
+        }
+      };
+
+      const acervoSec = document.getElementById("acervo");
+      const objName = document.getElementById("objName");
+      const objPrice = document.getElementById("objPrice");
+      const objDesc = document.getElementById("objDesc");
+      const objVariants = document.getElementById("objVariants");
+      const objHint = document.getElementById("objHint");
+      const bellSoundBtn = document.getElementById("bellSoundBtn");
+      const smokeCanvas = document.getElementById("smokeCanvas");
+      const sCtx = smokeCanvas.getContext("2d");
+      let activeObjKey = "linho";
+
+      // Interactive smoke ribbon physics for Incensário!
+      let smokePointer = { x: -999, y: -999 };
+      let smokeRaf = null;
+
+      function resizeSmoke() {
+        const r = smokeCanvas.getBoundingClientRect();
+        smokeCanvas.width = Math.max(1, Math.floor(r.width));
+        smokeCanvas.height = Math.max(1, Math.floor(r.height));
+      }
+
+      smokeCanvas.addEventListener("pointermove", (e) => {
+        const r = smokeCanvas.getBoundingClientRect();
+        smokePointer.x = e.clientX - r.left;
+        smokePointer.y = e.clientY - r.top;
+      });
+      smokeCanvas.addEventListener("pointerleave", () => {
+        smokePointer.x = -999;
+        smokePointer.y = -999;
+      });
+
+      function drawSmoke(now) {
+        if (activeObjKey !== "incensario") { smokeRaf = null; return; }
+        const w = smokeCanvas.width;
+        const h = smokeCanvas.height;
+        sCtx.clearRect(0, 0, w, h);
+
+        const t = now * 0.0016;
+        const originX = w * 0.56;
+        const originY = h * 0.47;
+
+        for (let strand = 0; strand < 3; strand++) {
+          sCtx.beginPath();
+          for (let step = 0; step <= 44; step++) {
+            const p = step / 44; // 0 at incense tip -> 1 at top
+            let x = originX + Math.sin(p * 6 - t * (1.2 + strand * 0.25) + strand * 1.4) * (12 + p * 34);
+            let y = originY - p * (originY + 12);
+
+            const dx = x - smokePointer.x;
+            const dy = y - smokePointer.y;
+            const d = Math.hypot(dx, dy);
+            if (d < 85 && d > 0.1) {
+              const push = Math.pow(1 - d / 85, 1.8) * 38;
+              x += (dx / d) * push;
+            }
+            if (step === 0) sCtx.moveTo(x, y);
+            else sCtx.lineTo(x, y);
+          }
+          const grad = sCtx.createLinearGradient(originX, originY, originX, 0);
+          grad.addColorStop(0, "rgba(246, 239, 226, 0.55)");
+          grad.addColorStop(0.6, "rgba(246, 239, 226, 0.26)");
+          grad.addColorStop(1, "rgba(246, 239, 226, 0)");
+          sCtx.strokeStyle = grad;
+          sCtx.lineWidth = 2.4 - strand * 0.5;
+          sCtx.stroke();
+        }
+        smokeRaf = requestAnimationFrame(drawSmoke);
+      }
+
+      function selectObj(key) {
+        const o = OBJECTS[key];
+        if (!o) return;
+        activeObjKey = key;
+        acervoSec.dataset.bg = o.bg;
+        acervoSec.style.backgroundColor = o.bg;
+        if (activeScene === 3) {
+          document.documentElement.style.setProperty("--stage-bg", o.bg);
+          document.body.style.backgroundColor = o.bg;
+        }
+
+        document.querySelectorAll(".obj-pill").forEach((p) => {
+          const on = p.dataset.obj === key;
+          p.classList.toggle("is-active", on);
+          p.setAttribute("aria-selected", String(on));
+        });
+
+        document.querySelectorAll("#objectFrame img").forEach((img) => {
+          img.classList.toggle("is-visible", img.dataset.oimg === key);
+        });
+
+        objName.textContent = o.name;
+        objPrice.textContent = "R$ " + o.price;
+        objDesc.textContent = o.desc;
+        objHint.textContent = o.hint;
+        bellSoundBtn.style.display = o.bell ? "inline-flex" : "none";
+
+        smokeCanvas.classList.toggle("is-active", o.smoke);
+        if (o.smoke) {
+          resizeSmoke();
+          if (!smokeRaf && !prefersReduced) smokeRaf = requestAnimationFrame(drawSmoke);
+        }
+
+        objVariants.innerHTML = o.variants.map((v, i) =>
+          `<button type="button" class="var-chip${i === 0 ? " is-selected" : ""}">${v}</button>`
+        ).join("");
+        objVariants.querySelectorAll(".var-chip").forEach((c) => {
+          c.addEventListener("click", () => {
+            objVariants.querySelectorAll(".var-chip").forEach((x) => x.classList.remove("is-selected"));
+            c.classList.add("is-selected");
+          });
+        });
+      }
+
+      document.querySelectorAll(".obj-pill").forEach((p) => {
+        p.addEventListener("click", () => selectObj(p.dataset.obj));
+      });
+
+      // Synthesized brass bell + golden ripple across the sculpture stage!
+      let bellCtx = null;
+      bellSoundBtn.addEventListener("click", () => {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!bellCtx) bellCtx = new Ctx();
+          if (bellCtx.state === "suspended") bellCtx.resume();
+          const now = bellCtx.currentTime;
+          [
+            { f: 528, g: 0.16, d: 4.8 },
+            { f: 1056, g: 0.09, d: 3.6 },
+            { f: 1265, g: 0.06, d: 2.8 },
+            { f: 1588, g: 0.04, d: 2.1 }
+          ].forEach((p) => {
+            const osc = bellCtx.createOscillator();
+            const g = bellCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(p.f, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(p.g, now + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + p.d);
+            osc.connect(g);
+            g.connect(bellCtx.destination);
+            osc.start(now);
+            osc.stop(now + p.d + 0.05);
+          });
+        } catch (_) {}
+
+        bellRipples.push({ x: W * 0.5, y: H * 0.5, r: 24, alpha: 0.72 });
+        setTimeout(() => bellRipples.push({ x: W * 0.5, y: H * 0.5, r: 16, alpha: 0.48 }), 280);
+        showToast("Timbre do Sino de Latão");
+      });
+
+      selectObj("linho");
+
+      /* ===================================================================
+         6. BAG & DRAWERS
+         =================================================================== */
+      const bag = [];
+      const bagCount = document.getElementById("bagCount");
+      const bagItems = document.getElementById("bagItems");
+      const bagTotal = document.getElementById("bagTotal");
+
+      function renderBag() {
+        bagCount.textContent = bag.length;
+        if (!bag.length) {
+          bagItems.innerHTML = '<p style="font-size:0.94rem;color:var(--espresso-muted);line-height:1.7;">Sua sacola está vazia. Escolha uma peça do acervo para começar.</p>';
+          bagTotal.textContent = "R$ 0";
+          return;
+        }
+        let sum = 0;
+        bagItems.innerHTML = bag.map((it, idx) => {
+          sum += it.price;
+          return `
+            <div class="bag-row">
+              <img class="bag-thumb" src="${it.img}" alt="${it.name}">
+              <div>
+                <div style="font-family:var(--serif);font-size:1.25rem;line-height:1.15;">${it.name}</div>
+                <div style="font-size:0.8rem;color:var(--espresso-muted);margin-top:3px;">${it.variant}</div>
+                <button type="button" data-rm="${idx}" style="margin-top:6px;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:underline;color:var(--espresso-soft);">Remover</button>
+              </div>
+              <div class="tabular" style="font-size:0.94rem;">R$ ${it.price}</div>
+            </div>
+          `;
+        }).join("");
+        bagTotal.textContent = "R$ " + sum;
+        bagItems.querySelectorAll("[data-rm]").forEach((b) => {
+          b.addEventListener("click", () => { bag.splice(Number(b.dataset.rm), 1); renderBag(); });
+        });
+      }
+
+      document.getElementById("addObjBtn").addEventListener("click", () => {
+        const o = OBJECTS[activeObjKey];
+        const variant = objVariants.querySelector(".var-chip.is-selected")?.textContent.trim() || "Padrão";
+        bag.push({ name: o.name, price: o.price, img: o.img, variant });
+        renderBag();
+        showToast(o.name + " na sacola");
+      });
+
+      const scrim = document.getElementById("scrim");
+      const bagDrawer = document.getElementById("bagDrawer");
+      const loginDrawer = document.getElementById("loginDrawer");
+      let openD = null;
+
+      function openDrawer(d) {
+        closeDrawers();
+        openD = d;
+        scrim.classList.add("is-open");
+        d.classList.add("is-open");
+        d.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawers() {
+        scrim.classList.remove("is-open");
+        [bagDrawer, loginDrawer].forEach((d) => { d.classList.remove("is-open"); d.setAttribute("aria-hidden", "true"); });
+        openD = null;
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("openBagBtn").addEventListener("click", () => openDrawer(bagDrawer));
+      document.getElementById("openLoginBtn").addEventListener("click", () => openDrawer(loginDrawer));
+      document.getElementById("footerLoginBtn").addEventListener("click", () => openDrawer(loginDrawer));
+      document.getElementById("loginGoClass").addEventListener("click", closeDrawers);
+      scrim.addEventListener("click", closeDrawers);
+      document.querySelectorAll("[data-close-drawer]").forEach((b) => b.addEventListener("click", closeDrawers));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openD) closeDrawers(); });
+
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        if (!bag.length) { showToast("Adicione uma peça primeiro"); return; }
+        bag.length = 0; renderBag(); closeDrawers();
+        showToast("Pedido simulado concluído");
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("loginFeedback").textContent = "Bem-vinda de volta ao espaço Bonança (simulação).";
+      });
+      renderBag();
+
+      /* ===================================================================
+         7. SCENE 5 — BUILD YOUR OWN CALDER/MATISSE EQUILIBRIUM POSTER (PNG!)
+         =================================================================== */
+      const COLORS = {
+        terracota: "#B24C2B",
+        bordo: "#541B24",
+        terra: "#8E674B",
+        mostarda: "#D2982A"
+      };
+
+      const RITUALS = {
+        "5x5x5": {
+          label: "PROTOCOLO SEGURA A ONDA · 5×5×5",
+          text: "Inspire contando até cinco.\nSegure cinco. Exale devagar.",
+          color: "#E2AE42"
+        },
+        bhramari: {
+          label: "PROTOCOLO SEGURA A ONDA · BHRAMARI",
+          text: "Feche os olhos e exale num\nzumbido suave até silenciar.",
+          color: "#B24C2B"
+        },
+        sopro: {
+          label: "PROTOCOLO SEGURA A ONDA · SOPRO HA",
+          text: "Eleve os braços abrindo o peito\ne solte o peso pela boca.",
+          color: "#541B24"
+        }
+      };
+
+      const builderCanvas = document.getElementById("builderCanvas");
+      const bCtx = builderCanvas.getContext("2d");
+      const builderPattern = createPaperPattern(bCtx);
+      const logoImg = new Image();
+      logoImg.src = "assets/logo-bonanca-clean.png";
+
+      const chosen = { base: "terracota", mid: "mostarda", top: "5x5x5" };
+
+      function drawBuilderPoster() {
+        const pw = builderCanvas.width;
+        const ph = builderCanvas.height;
+
+        // Warm textured parchment paper
+        bCtx.fillStyle = "#F2E8D8";
+        bCtx.fillRect(0, 0, pw, ph);
+        if (builderPattern) {
+          bCtx.fillStyle = builderPattern;
+          bCtx.fillRect(0, 0, pw, ph);
+        }
+
+        // Fine poster border
+        bCtx.strokeStyle = "rgba(36, 24, 21, 0.28)";
+        bCtx.lineWidth = 2;
+        bCtx.strokeRect(34, 34, pw - 68, ph - 68);
+
+        // Prominent official logo at top center
+        if (logoImg.complete && logoImg.naturalWidth) {
+          const lh = 76;
+          const lw = (logoImg.naturalWidth / logoImg.naturalHeight) * lh;
+          bCtx.drawImage(logoImg, (pw - lw) / 2, 76, lw, lh);
+        }
+
+        // Subtle vertical equilibrium line
+        bCtx.strokeStyle = "rgba(36, 24, 21, 0.22)";
+        bCtx.lineWidth = 1.4;
+        bCtx.beginPath();
+        bCtx.moveTo(pw / 2, 225);
+        bCtx.lineTo(pw / 2, 695);
+        bCtx.stroke();
+
+        // 1. Base organic stone
+        bCtx.save();
+        bCtx.translate(pw / 2, 625);
+        bCtx.fillStyle = COLORS[chosen.base];
+        bCtx.beginPath();
+        bCtx.moveTo(-165, 10);
+        bCtx.bezierCurveTo(-175, -75, 110, -82, 165, -8);
+        bCtx.bezierCurveTo(182, 58, 95, 86, -40, 82);
+        bCtx.bezierCurveTo(-145, 78, -160, 44, -165, 10);
+        bCtx.closePath();
+        bCtx.fill();
+        bCtx.restore();
+
+        // 2. Middle organic crescent/arch
+        bCtx.save();
+        bCtx.translate(pw / 2 - 8, 488);
+        bCtx.rotate(-0.08);
+        bCtx.fillStyle = COLORS[chosen.mid];
+        bCtx.beginPath();
+        bCtx.moveTo(-112, 46);
+        bCtx.bezierCurveTo(-125, -72, 112, -80, 118, 36);
+        bCtx.bezierCurveTo(56, 68, -56, 72, -112, 46);
+        bCtx.closePath();
+        bCtx.fill();
+        bCtx.restore();
+
+        // 3. Top solar disc + brass mobile arc
+        const rit = RITUALS[chosen.top];
+        bCtx.save();
+        bCtx.translate(pw / 2 + 6, 344);
+        bCtx.fillStyle = rit.color;
+        bCtx.beginPath();
+        bCtx.arc(0, 0, 64, 0, Math.PI * 2);
+        bCtx.fill();
+
+        bCtx.strokeStyle = "rgba(36, 24, 21, 0.36)";
+        bCtx.lineWidth = 1.6;
+        bCtx.beginPath();
+        bCtx.arc(0, 12, 118, Math.PI * 1.12, Math.PI * 1.88);
+        bCtx.stroke();
+        bCtx.restore();
+
+        // Ritual label
+        bCtx.fillStyle = "#943C20";
+        bCtx.font = "500 18px 'Plus Jakarta Sans', sans-serif";
+        bCtx.textAlign = "center";
+        bCtx.fillText(rit.label, pw / 2, 774);
+
+        // Poetic italic lines
+        bCtx.fillStyle = "#241815";
+        bCtx.font = "italic 300 44px 'Cormorant Garamond', Georgia, serif";
+        let y = 842;
+        rit.text.split("\n").forEach((ln) => {
+          bCtx.fillText(ln, pw / 2, y);
+          y += 56;
+        });
+
+        // Footer signature
+        bCtx.fillStyle = "rgba(36, 24, 21, 0.64)";
+        bCtx.font = "italic 400 24px 'Cormorant Garamond', Georgia, serif";
+        bCtx.fillText("@bonanca.yoga · por Carla Soares", pw / 2, ph - 72);
+      }
+
+      logoImg.onload = drawBuilderPoster;
+      document.fonts?.ready?.then(drawBuilderPoster);
+
+      document.querySelectorAll(".layer-swatches").forEach((group) => {
+        const layer = group.dataset.layer;
+        group.querySelectorAll(".swatch-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            group.querySelectorAll(".swatch-btn").forEach((b) => b.classList.remove("is-selected"));
+            btn.classList.add("is-selected");
+            chosen[layer] = btn.dataset.val;
+            drawBuilderPoster();
+          });
+        });
+      });
+
+      document.getElementById("downloadSculptureBtn").addEventListener("click", () => {
+        try {
+          const a = document.createElement("a");
+          a.download = "bonanca-equilibrio-" + chosen.base + "-" + chosen.mid + ".png";
+          a.href = builderCanvas.toDataURL("image/png");
+          a.click();
+          showToast("Pôster da sua escultura salvo em PNG");
+        } catch (_) {
+          showToast("Escultura pronta na tela");
+        }
+      });
+
+      drawBuilderPoster();
+    })();
+  </script>
+</body>
+</html>
